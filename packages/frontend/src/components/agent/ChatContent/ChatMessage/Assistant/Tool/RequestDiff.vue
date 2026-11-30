@@ -16,26 +16,26 @@ const rows = computed(() =>
 
 const styles = {
   add: {
-    row: "bg-[hsl(var(--c-success-400)/0.14)]",
-    mark: "rounded-sm bg-[hsl(var(--c-success-400)/0.38)]",
+    row: "bg-fill-success/14",
+    mark: "rounded bg-fill-success/38",
   },
   del: {
-    row: "bg-[hsl(var(--c-danger-400)/0.13)]",
-    mark: "rounded-sm bg-[hsl(var(--c-danger-400)/0.36)]",
+    row: "bg-fill-danger/13",
+    mark: "rounded bg-fill-danger/36",
   },
 };
 </script>
 
 <template>
   <div
-    class="rounded-md border border-surface-700 bg-surface-900 py-1 font-mono text-xs leading-5 select-text">
+    class="rounded border border-line-subtle bg-surface-page py-1 font-mono text-caption leading-5 select-text">
     <div
       v-for="(row, index) in rows"
       :key="index"
       class="flex"
       :class="styles[row.op].row">
       <span class="w-9 shrink-0 pr-2 text-right text-white/50 select-none">{{ row.line }}</span>
-      <span class="flex-1 min-w-0 pr-2.5 whitespace-pre-wrap break-all text-surface-0"
+      <span class="flex-1 min-w-0 pr-2.5 whitespace-pre-wrap break-all text-fg-strong"
         ><span
           v-for="(segment, segmentIndex) in row.segments"
           :key="segmentIndex"
@@ -47,7 +47,7 @@ const styles = {
     </div>
     <div
       v-if="diff.omittedLines > 0"
-      class="pl-9 pr-2.5 text-surface-500 select-none">
+      class="pl-9 pr-2.5 text-fg-muted select-none">
       {{ diff.omittedLines }} more changed {{ pluralize(diff.omittedLines, "line") }}
     </div>
   </div>

@@ -66,7 +66,7 @@ export class LocalChatTransport implements ChatTransport<ShiftMessage> {
         try {
           const contentResult = await getSessionContent(sdk, this.context.sessionId);
           if (contentResult.kind === "Error") {
-            console.error("Failed to get session content: ", contentResult.error);
+            sdk.log.error("Failed to get session content: ", contentResult.error);
             throw new Error(contentResult.error);
           }
           store.setHttpRequest(contentResult.value);
@@ -181,7 +181,7 @@ export class LocalChatTransport implements ChatTransport<ShiftMessage> {
         }
       },
       onError: (error) => {
-        console.error("Error: ", error);
+        sdk.log.error("Error: ", error);
         return formatAgentError(error);
       },
     });

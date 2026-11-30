@@ -53,8 +53,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
       <template #content>
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold">Settings</h2>
-            <p class="text-sm text-surface-400">
+            <h2 class="text-body font-bold">Settings</h2>
+            <p class="text-caption text-fg-muted">
               Configure global preferences for Shift. Providers and API keys live in Caido settings,
               under AI.
             </p>
@@ -63,7 +63,7 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
             label="Set API keys"
             icon="fas fa-key"
             size="small"
-            severity="secondary"
+            severity="contrast"
             class="shrink-0"
             @click="sdk.navigation.goTo('/settings')" />
         </div>
@@ -78,8 +78,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
         <div class="p-4 flex flex-col gap-6 overflow-y-auto h-full">
           <div class="flex flex-col gap-2">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Max Iterations</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Max Iterations</label>
+              <p class="text-caption text-fg-muted">
                 Enter the maximum number of iterations for AI model.
               </p>
             </div>
@@ -92,8 +92,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
 
           <div class="flex items-center justify-between gap-4">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Chat Appearance</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Chat Appearance</label>
+              <p class="text-caption text-fg-muted">
                 Compact keeps request diffs and command output collapsed until you click them.
                 Expanded opens them by default.
               </p>
@@ -110,8 +110,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
 
           <div class="flex items-center justify-between gap-4">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Enable Debug Tools</label>
-              <p class="text-sm text-surface-400">Show debug controls.</p>
+              <label class="text-body font-medium">Enable Debug Tools</label>
+              <p class="text-caption text-fg-muted">Show debug controls.</p>
             </div>
 
             <ToggleSwitch v-model="debugToolsEnabled" />
@@ -119,8 +119,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
 
           <div class="flex items-center justify-between gap-4">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Auto-create Shift Collection</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Auto-create Shift Collection</label>
+              <p class="text-caption text-fg-muted">
                 Automatically create a 'Shift' replay collection and show agent dialog for new
                 sessions.
               </p>
@@ -131,8 +131,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
 
           <div class="flex items-center justify-between gap-4">
             <div class="flex flex-col">
-              <label class="text-base font-medium">OpenRouter: Prioritize fast providers</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">OpenRouter: Prioritize fast providers</label>
+              <p class="text-caption text-fg-muted">
                 Use the Nitro routing variant (throughput-first). May increase cost.
               </p>
             </div>
@@ -142,8 +142,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
 
           <div class="flex flex-col gap-3">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Feature Flags</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Feature Flags</label>
+              <p class="text-caption text-fg-muted">
                 Enable optional and experimental capabilities for Shift.
               </p>
             </div>
@@ -151,7 +151,7 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
             <div
               v-for="flag in featureFlagEntries"
               :key="flag.key"
-              class="flex items-start gap-3 rounded-lg border border-surface-700/60 p-3">
+              class="flex items-start gap-3 rounded border border-line-subtle/60 p-3">
               <Checkbox
                 :model-value="settingsStore.isFeatureEnabled(flag.key)"
                 binary
@@ -161,8 +161,8 @@ const chatAppearanceOptions: { label: string; value: ChatAppearance }[] = [
                 " />
 
               <div class="flex flex-col">
-                <label class="text-sm font-medium">{{ flag.label }}</label>
-                <p class="text-sm text-surface-400">{{ flag.description }}</p>
+                <label class="text-caption font-medium">{{ flag.label }}</label>
+                <p class="text-caption text-fg-muted">{{ flag.description }}</p>
               </div>
             </div>
           </div>

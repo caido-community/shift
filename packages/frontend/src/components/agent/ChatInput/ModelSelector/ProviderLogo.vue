@@ -10,6 +10,7 @@ const style = computed(() => ({
   width: `${size}px`,
   height: `${size}px`,
   fontSize: `${size - 2}px`,
+  fill: logo.value?.color ?? "currentColor",
 }));
 </script>
 
@@ -17,8 +18,7 @@ const style = computed(() => ({
   <svg
     v-if="logo !== undefined"
     :viewBox="logo.viewBox"
-    :fill="logo.color ?? 'currentColor'"
-    class="shrink-0 text-surface-0"
+    class="shrink-0 text-fg-strong"
     :style="style"
     aria-hidden="true">
     <path :d="logo.path" />

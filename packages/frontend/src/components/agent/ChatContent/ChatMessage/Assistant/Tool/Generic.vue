@@ -76,12 +76,12 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div class="text-sm animate-fade-in min-w-0">
+  <div class="text-caption animate-fade-in min-w-0">
     <component
       :is="isClickable ? 'button' : 'div'"
-      class="flex items-center h-5 text-surface-300 min-w-0 max-w-full"
+      class="flex items-center h-5 text-fg-subtle min-w-0 max-w-full"
       :class="{
-        'group/entry cursor-pointer hover:!text-surface-100 transition-colors': isClickable,
+        'group/entry cursor-pointer hover:!text-fg-strong transition-colors': isClickable,
       }"
       :title="entryId !== undefined ? 'Open this entry in Replay' : undefined"
       :aria-expanded="requestDiff !== undefined ? showDiff : undefined"
@@ -92,7 +92,7 @@ const handleClick = () => {
             <template
               v-for="(part, index) in streamingResult"
               :key="index">
-              <span :class="{ 'text-surface-500': part.muted }">
+              <span :class="{ 'text-fg-muted': part.muted }">
                 {{ formatToolDisplayText(part.text) }}
               </span>
             </template>
@@ -106,7 +106,7 @@ const handleClick = () => {
             <template
               v-for="(part, index) in pendingResult"
               :key="index">
-              <span :class="{ 'text-surface-500': part.muted }">
+              <span :class="{ 'text-fg-muted': part.muted }">
                 {{ formatToolDisplayText(part.text) }}
               </span>
             </template>
@@ -121,8 +121,7 @@ const handleClick = () => {
             :key="index">
             <span
               :class="{
-                'text-surface-500 group-hover/entry:!text-surface-200 transition-colors':
-                  part.muted,
+                'text-fg-muted group-hover/entry:!text-fg-default transition-colors': part.muted,
               }">
               {{ formatToolDisplayText(part.text) }}
             </span>
@@ -130,14 +129,14 @@ const handleClick = () => {
         </span>
         <i
           v-if="requestDiff !== undefined"
-          class="fas fa-chevron-right shrink-0 text-[10px] text-surface-500 transition-all duration-150 ease-in-out ml-1.5"
+          class="fas fa-chevron-right shrink-0 text-caption text-fg-muted transition-all duration-150 ease-in-out ml-1.5"
           :class="[
             showDiff ? 'rotate-90 opacity-100' : 'opacity-0 group-hover/entry:!opacity-100',
           ]" />
       </template>
 
       <template v-else>
-        <span class="text-surface-500 min-w-0 truncate">{{ errorMessage }}</span>
+        <span class="text-fg-muted min-w-0 truncate">{{ errorMessage }}</span>
       </template>
     </component>
 

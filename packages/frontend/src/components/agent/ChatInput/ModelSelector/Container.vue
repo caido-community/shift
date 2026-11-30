@@ -90,24 +90,24 @@ const daybreakHint = hint(
 );
 
 const triggerClass = computed(() => [
-  "flex items-center rounded px-1 py-1 text-surface-200 transition-colors",
-  size === "default" ? "gap-1.5 text-sm" : "gap-1 text-xs",
-  disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:text-surface-0",
+  "flex items-center rounded px-1 py-1 text-fg-default transition-colors",
+  size === "default" ? "gap-1.5 text-caption" : "gap-1 text-caption",
+  disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:text-fg-strong",
 ]);
 const popoverClass = computed(() => [
-  "absolute left-0 z-[10001] overflow-hidden rounded-lg border border-surface-700 bg-surface-900 shadow-xl",
+  "absolute left-0 z-shift-popover overflow-hidden rounded border border-line-subtle bg-surface-page",
   direction === "up" ? "bottom-full mb-1.5 origin-bottom-left" : "top-full mt-1.5 origin-top-left",
 ]);
 const popEnterFrom = computed(() =>
   direction === "up" ? "opacity-0 scale-95 translate-y-1" : "opacity-0 scale-95 -translate-y-1"
 );
 const railButtonClass = (active: boolean, enabled = true) => [
-  "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition",
+  "relative flex h-8 w-8 shrink-0 items-center justify-center rounded transition",
   !enabled
     ? "cursor-not-allowed opacity-30"
     : active
-      ? "bg-surface-700 text-surface-0"
-      : "text-surface-400 opacity-80 hover:bg-surface-800 hover:text-surface-200 hover:opacity-100",
+      ? "bg-surface-selected text-fg-strong"
+      : "text-fg-muted opacity-80 hover:bg-surface-raised hover:text-fg-default hover:opacity-100",
 ];
 </script>
 
@@ -125,17 +125,17 @@ const railButtonClass = (active: boolean, enabled = true) => [
       <i
         v-if="isSelectedDaybreakUnsupported"
         v-tooltip.top="hint('Daybreak isn’t supported', 'Switch model or turn Daybreak off')"
-        class="fas fa-exclamation-triangle text-amber-400"
+        class="fas fa-exclamation-triangle text-fg-secondary"
         role="img"
         aria-label="Daybreak not supported by this model" />
       <ProviderLogo
         v-if="selectedProvider !== undefined"
         :icon="selectedProvider.icon" />
-      <span class="min-w-0 max-w-[190px] flex-1 truncate text-left">{{ selectedModelLabel }}</span>
+      <span class="min-w-0 max-w-47.5 flex-1 truncate text-left">{{ selectedModelLabel }}</span>
       <span
         v-if="speedLevel > 0"
         v-tooltip.top="speedHint"
-        class="flex text-amber-400"
+        class="flex text-fg-secondary"
         role="img"
         :aria-label="speedLevel === 2 ? 'Ultrafast on' : 'Fast mode on'">
         <FastIcon :level="speedLevel" />
@@ -163,8 +163,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
       </svg>
       <i
         :class="[
-          'fas fa-chevron-down transition-transform text-surface-600',
-          size === 'default' ? 'text-[8px]' : 'text-[7px]',
+          'fas fa-chevron-down transition-transform text-fg-muted icon-marker',
           isOpen ? 'rotate-180' : '',
         ]"
         aria-hidden="true" />
@@ -182,7 +181,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
         :class="[popoverClass, 'flex h-80 w-64 flex-row']"
         @mousedown.stop>
         <div
-          class="scrollbar-hide flex w-12 shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-surface-700 bg-surface-800/40 py-1.5">
+          class="scrollbar-hide flex w-12 shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-line-subtle bg-surface-raised/40 py-1.5">
           <template v-if="recentModels.length > 0">
             <button
               v-tooltip.right="hint('Recent')"
@@ -191,13 +190,13 @@ const railButtonClass = (active: boolean, enabled = true) => [
               :class="railButtonClass(isRecentActive)"
               @click="showRecentModels">
               <i
-                class="fas fa-clock text-xs"
+                class="fas fa-clock text-caption"
                 aria-hidden="true" />
               <span
                 v-if="isRecentActive"
-                class="absolute -left-2 top-1.5 bottom-1.5 w-0.5 rounded bg-primary-500" />
+                class="absolute -left-2 top-1.5 bottom-1.5 w-0.5 rounded bg-fill-primary" />
             </button>
-            <div class="my-0.5 h-px w-5 shrink-0 bg-surface-700" />
+            <div class="my-0.5 h-px w-5 shrink-0 bg-line-subtle" />
           </template>
           <button
             v-for="provider in providers"
@@ -216,15 +215,15 @@ const railButtonClass = (active: boolean, enabled = true) => [
               :size="18" />
             <span
               v-if="isProviderActive(provider)"
-              class="absolute -left-2 top-1.5 bottom-1.5 w-0.5 rounded bg-primary-500" />
+              class="absolute -left-2 top-1.5 bottom-1.5 w-0.5 rounded bg-fill-primary" />
           </button>
         </div>
 
         <div class="flex min-w-0 flex-1 flex-col">
           <div
-            class="flex items-center gap-1.5 border-b border-surface-700 py-1 px-3 text-surface-500">
+            class="flex items-center gap-1.5 border-b border-line-subtle py-1 px-3 text-fg-muted">
             <i
-              class="fas fa-search text-[11px]"
+              class="fas fa-search text-caption"
               aria-hidden="true" />
             <input
               v-model="query"
@@ -233,13 +232,13 @@ const railButtonClass = (active: boolean, enabled = true) => [
               aria-label="Search models"
               spellcheck="false"
               autocomplete="off"
-              class="min-w-0 flex-1 border-0 bg-transparent py-1 text-sm text-surface-200 outline-none placeholder:text-surface-500"
+              class="min-w-0 flex-1 border-0 bg-transparent py-1 text-caption text-fg-default outline-none placeholder:text-fg-muted"
               @keydown.enter.prevent="selectFirstMatch" />
           </div>
           <label
             v-if="showFastToggle"
             v-tooltip.right="fastHint"
-            class="flex cursor-pointer items-center justify-between gap-2 border-b border-surface-700 px-3 py-1.5 text-sm text-surface-300">
+            class="flex cursor-pointer items-center justify-between gap-2 border-b border-line-subtle px-3 py-1.5 text-caption text-fg-subtle">
             <span>Fast</span>
             <ToggleSwitch
               :model-value="speedLevel > 0"
@@ -250,7 +249,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
           <label
             v-if="showFastToggle && canUseUltrafast"
             v-tooltip.right="ultrafastHint"
-            class="flex cursor-pointer items-center justify-between gap-2 border-b border-surface-700 px-3 py-1.5 text-sm text-surface-300">
+            class="flex cursor-pointer items-center justify-between gap-2 border-b border-line-subtle px-3 py-1.5 text-caption text-fg-subtle">
             <span>Ultrafast</span>
             <ToggleSwitch
               :model-value="speedLevel === 2"
@@ -261,7 +260,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
           <label
             v-if="showDaybreak"
             v-tooltip.right="daybreakHint"
-            class="flex cursor-pointer items-center justify-between gap-2 border-b border-surface-700 px-3 py-1.5 text-sm text-surface-300">
+            class="flex cursor-pointer items-center justify-between gap-2 border-b border-line-subtle px-3 py-1.5 text-caption text-fg-subtle">
             <span>Daybreak</span>
             <ToggleSwitch
               v-model="daybreak"
@@ -279,12 +278,12 @@ const railButtonClass = (active: boolean, enabled = true) => [
               :disabled="!model.isConfigured || isDaybreakUnsupported(model)"
               :data-selected-model="isSelected(model) ? 'true' : undefined"
               :class="[
-                'flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition-colors',
+                'flex w-full items-center gap-2 px-3 py-1.5 text-left text-caption transition-colors',
                 !model.isConfigured || isDaybreakUnsupported(model)
-                  ? 'cursor-not-allowed text-surface-600'
+                  ? 'cursor-not-allowed text-fg-muted'
                   : isSelected(model)
-                    ? 'text-surface-0'
-                    : 'text-surface-300 hover:bg-surface-800 hover:text-surface-100',
+                    ? 'text-fg-strong'
+                    : 'text-fg-subtle hover:bg-surface-raised hover:text-fg-strong',
               ]"
               @click="handleSelect(model)">
               <ProviderLogo
@@ -293,16 +292,16 @@ const railButtonClass = (active: boolean, enabled = true) => [
               <span class="min-w-0 flex-1 truncate">{{ displayName(model) }}</span>
               <i
                 v-if="!model.isConfigured"
-                class="fas fa-exclamation-circle text-[10px] text-surface-500"
+                class="fas fa-exclamation-circle text-caption text-fg-muted"
                 aria-hidden="true" />
               <i
                 v-else-if="isSelected(model)"
-                class="fas fa-check text-xs text-surface-200"
+                class="fas fa-check text-caption text-fg-default"
                 aria-hidden="true" />
             </button>
             <div
               v-if="listedModels.length === 0"
-              class="flex flex-1 items-center justify-center px-4 text-center text-sm text-surface-500">
+              class="flex flex-1 items-center justify-center px-4 text-center text-caption text-fg-muted">
               {{ query.trim() === "" ? "No models available" : "No models match" }}
             </div>
           </div>
@@ -320,13 +319,12 @@ const railButtonClass = (active: boolean, enabled = true) => [
           :class="triggerClass"
           @click="toggleEffort">
           <i
-            class="fas fa-brain text-[11px]"
+            class="fas fa-brain text-caption"
             aria-hidden="true" />
           <span>{{ effortLabels[reasoningEffort] }}</span>
           <i
             :class="[
-              'fas fa-chevron-down transition-transform text-surface-600',
-              size === 'default' ? 'text-[8px]' : 'text-[7px]',
+              'fas fa-chevron-down transition-transform text-fg-muted icon-marker',
               isEffortOpen ? 'rotate-180' : '',
             ]"
             aria-hidden="true" />
@@ -343,17 +341,17 @@ const railButtonClass = (active: boolean, enabled = true) => [
             v-if="isEffortOpen"
             :class="[popoverClass, 'w-32 p-1']"
             @mousedown.stop>
-            <div class="px-2 pb-1 pt-1.5 text-xs text-surface-500">Reasoning</div>
+            <div class="px-2 pb-1 pt-1.5 text-caption text-fg-muted">Reasoning</div>
             <button
               v-for="effort in reasoningEfforts"
               :key="effort"
               type="button"
               :data-selected-effort="isSelectedEffort(effort) ? 'true' : undefined"
               :class="[
-                'flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm transition-colors',
+                'flex w-full items-center rounded px-2 py-1.5 text-left text-caption transition-colors',
                 isSelectedEffort(effort)
-                  ? 'bg-surface-700/60 text-surface-0'
-                  : 'text-surface-300 hover:bg-surface-800 hover:text-surface-100',
+                  ? 'bg-surface-selected text-fg-strong'
+                  : 'text-fg-subtle hover:bg-surface-raised hover:text-fg-strong',
               ]"
               @click="handleEffortSelect(effort)">
               {{ effortLabels[effort] }}

@@ -52,7 +52,7 @@ const canCopy = computed(() => metadata.value?.state !== "streaming" && text.val
 <template>
   <div
     v-if="processedParts.length > 0"
-    class="group/message animate-fade-in text-red-400 px-2.5 font-mono flex flex-col gap-1.5">
+    class="group/message animate-fade-in text-fg-danger px-2.5 font-mono flex flex-col gap-1.5">
     <template
       v-for="(processed, index) in processedParts"
       :key="processed.index">
@@ -81,7 +81,7 @@ const canCopy = computed(() => metadata.value?.state !== "streaming" && text.val
 
       <div
         v-else-if="processed.part.type === 'data-compaction'"
-        class="text-sm text-surface-400 select-none whitespace-normal"
+        class="text-caption text-fg-muted select-none whitespace-normal"
         :title="processed.part.data.summary">
         Context compacted, continuing from a summary
       </div>
@@ -91,14 +91,14 @@ const canCopy = computed(() => metadata.value?.state !== "streaming" && text.val
 
     <TextShimmer
       v-if="isWaitingForNextPart"
-      class="font-mono select-none text-surface-300 text-sm animate-fade-in w-fit"
+      class="font-mono select-none text-fg-subtle text-caption animate-fade-in w-fit"
       >{{ processingText }}</TextShimmer
     >
 
     <button
       v-if="canCopy"
       type="button"
-      class="self-start -ml-1 px-1 text-xs text-surface-500 hover:!text-surface-300 opacity-0 group-hover/message:!opacity-100 transition-all duration-150 select-none"
+      class="self-start -ml-1 px-1 text-caption text-fg-muted hover:!text-fg-subtle opacity-0 group-hover/message:!opacity-100 transition-all duration-150 select-none"
       title="Copy message"
       @click="copy(text)">
       <i :class="copied ? 'fas fa-check' : 'fas fa-copy'" />

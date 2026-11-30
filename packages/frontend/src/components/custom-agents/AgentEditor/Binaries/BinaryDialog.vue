@@ -62,28 +62,28 @@ const handleSave = () => {
     v-model:visible="visible"
     modal
     :header="isEditing ? 'Edit Binary' : 'Add Whitelisted Binary'"
-    :style="{ width: '38rem' }">
+    class="w-dialog-md">
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
         <label
           for="binary-path"
-          class="text-base font-medium text-surface-200">
+          class="text-body font-medium text-fg-default">
           Binary Path
         </label>
         <InputText
           id="binary-path"
           v-model="path"
           placeholder="/usr/local/bin/ffuf"
-          class="w-full font-mono text-sm"
+          class="w-full font-mono text-caption"
           :invalid="hasPathError" />
         <p
           v-if="isDuplicatePath"
-          class="text-sm text-red-400">
+          class="text-caption text-fg-danger">
           This binary path already exists.
         </p>
         <p
           v-else
-          class="text-sm text-surface-400">
+          class="text-caption text-fg-muted">
           Use an absolute path to the binary executable.
         </p>
       </div>
@@ -91,10 +91,10 @@ const handleSave = () => {
       <div class="flex flex-col">
         <label
           for="binary-instructions"
-          class="text-base font-medium text-surface-200">
+          class="text-body font-medium text-fg-default">
           Instructions
         </label>
-        <p class="text-sm text-surface-400 mb-2">
+        <p class="text-caption text-fg-muted mb-2">
           If no instructions are provided, the agent will try to figure out usage with the -h flag.
           Explain how to run the tool, what the input is, what output to expect, and any required
           resources like wordlists (include their paths).
@@ -104,14 +104,14 @@ const handleSave = () => {
           v-model="instructions"
           placeholder="Example: input/output format, flags, required wordlist paths..."
           rows="6"
-          class="w-full font-mono text-sm" />
+          class="w-full font-mono text-caption" />
       </div>
     </div>
     <template #footer>
       <Button
         label="Cancel"
         text
-        severity="secondary"
+        severity="contrast"
         @click="visible = false" />
       <Button
         :label="isEditing ? 'Save' : 'Add'"

@@ -45,12 +45,12 @@ watch(
 </script>
 
 <template>
-  <div class="text-sm">
+  <div class="text-caption">
     <component
       :is="!isStreaming && hasContent ? 'button' : 'div'"
       :class="[
-        'flex items-center gap-1.5 h-5 text-surface-300',
-        !isStreaming && hasContent && 'group hover:!text-surface-100 transition-colors',
+        'flex items-center gap-1.5 h-5 text-fg-subtle',
+        !isStreaming && hasContent && 'group hover:!text-fg-strong transition-colors',
       ]"
       @click="!isStreaming && hasContent ? toggleReasoning() : undefined">
       <component
@@ -59,60 +59,31 @@ watch(
         {{ reasoningLabel
         }}<span
           v-if="!isStreaming && reasoningDuration"
-          class="text-surface-500 group-hover:!text-surface-200 transition-colors">
+          class="text-fg-muted group-hover:!text-fg-default transition-colors">
           for {{ reasoningDuration }}
         </span>
       </component>
       <i
         v-if="!isStreaming && hasContent"
-        class="fas fa-chevron-right text-[10px] text-surface-500 transition-all duration-150 ease-in-out ml-1.5"
+        class="fas fa-chevron-right text-caption text-fg-muted transition-all duration-150 ease-in-out ml-1.5"
         :class="[showReasoning ? 'rotate-90 opacity-100' : 'opacity-0 group-hover:!opacity-100']" />
     </component>
 
     <div
       v-if="isStreaming && hasContent && text"
       ref="streamingContainer"
-      class="max-h-48 overflow-y-auto fade-top hide-scrollbar smooth-scroll">
-      <div class="text-surface-400">
+      class="max-h-48 overflow-y-auto fade-top scrollbar-hide scroll-smooth">
+      <div class="text-fg-muted">
         <Markdown :text="text" />
       </div>
     </div>
 
     <div
       v-if="!isStreaming && showReasoning && hasContent && text"
-      class="max-h-48 overflow-y-auto hide-scrollbar py-0.5">
-      <div class="text-surface-400">
+      class="max-h-48 overflow-y-auto scrollbar-hide py-0.5">
+      <div class="text-fg-muted">
         <Markdown :text="text" />
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.hide-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.smooth-scroll {
-  scroll-behavior: smooth;
-}
-
-.fade-top {
-  -webkit-mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 90%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 1) 90%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-</style>

@@ -12,9 +12,12 @@ description: PrimeVue and Caido plugin UI style, layout, DataTable, and icons
 
 ### General Theme
 
-- Dark Mode is default — all UI elements follow a dark, low-contrast background with light text for high readability.
-- For text / background colors, prefer to use `...-surface-...` f.e. `border-surface-700`.
-- Caido uses `bg-surface-800` as the main app background, `bg-surface-700` is the background used for `Card` component.
+- Styling uses the `@caido/tokens` design system. Every color token carries both the light and dark value, so never write `dark:` variants.
+- Use semantic utilities only: `bg-surface-page` / `bg-surface-raised` for backgrounds, `text-fg-default` / `text-fg-muted` for text, `border-line-default` / `border-line-subtle` for borders, `bg-fill-*` for painted controls.
+- Status uses the intent families: `danger`, `warn`, `secondary`, `info`, `success` (e.g. `text-fg-danger`, `bg-fill-success/14`).
+- Text sizes are type steps: `text-caption`, `text-body`, `text-heading`, `text-title`. Weights are `font-regular`, `font-medium`, `font-bold`. Icons use `icon-marker` (12px) or `icon-message` (32px), or inherit the text size.
+- Never use ramp steps (`bg-surface-800`), stock colors (`text-red-400`), preset scales (`text-sm`, `rounded-md`, `shadow-lg`), arbitrary values, inline styles, or `<style>` blocks. The `design/*` lint rules enforce this. Shared CSS (animations, scrollbars, z-index layers) lives in `packages/frontend/src/styles/index.css`.
+- Neutral buttons use `severity="contrast"`. `severity="secondary"` is Caido's gold accent.
 - Follow minimalistic color palette. AVOID using too much colors where possible.
 
 ### Layout & Components

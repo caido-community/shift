@@ -71,22 +71,22 @@ watch(
         :debug-mode="debugMode" />
       <div
         v-if="isSubmitted"
-        class="text-surface-300 font-mono text-sm px-2.5">
+        class="text-fg-subtle font-mono text-caption px-2.5">
         <TextShimmer class="select-none">{{ generatingText }}</TextShimmer>
       </div>
       <div
         v-else-if="phase === 'error'"
-        class="text-surface-500 font-mono text-sm px-2.5">
+        class="text-fg-muted font-mono text-caption px-2.5">
         {{ errorMessage }}
       </div>
       <div
         v-else-if="isPaused"
-        class="flex items-center gap-2 text-surface-400 font-mono text-sm px-2.5">
-        <i class="fas fa-pause text-xs" />
+        class="flex items-center gap-2 text-fg-muted font-mono text-caption px-2.5">
+        <i class="fas fa-pause text-caption" />
         <span>Paused at the iteration limit</span>
         <button
           type="button"
-          class="text-surface-200 hover:text-white underline underline-offset-2 transition-colors"
+          class="text-fg-default hover:text-fg-strong underline underline-offset-2 transition-colors"
           @click="continueRun">
           Continue
         </button>
@@ -95,10 +95,10 @@ watch(
     <button
       v-if="!arrivedState.bottom"
       type="button"
-      class="absolute bottom-3 right-4 h-7 w-7 rounded-full bg-surface-700 border border-surface-600 text-surface-300 hover:text-white shadow-md transition-colors"
+      class="absolute bottom-3 right-4 h-7 w-7 rounded-full bg-surface-hover border border-line-default text-fg-subtle hover:text-fg-strong transition-colors"
       title="Jump to latest"
       @click="scrollToBottom">
-      <i class="fas fa-arrow-down text-xs" />
+      <i class="fas fa-arrow-down text-caption" />
     </button>
   </div>
 </template>

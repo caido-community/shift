@@ -26,25 +26,25 @@ const showClearDialog = ref(false);
         v-if="debugToolsEnabled"
         v-tooltip.left="hint('Toggle debug view')"
         :class="[
-          'fas fa-bug cursor-pointer p-1 text-xs transition-colors',
+          'fas fa-bug cursor-pointer p-1 text-caption transition-colors',
           debugMode
-            ? 'text-yellow-400 hover:text-yellow-300'
-            : 'text-surface-400 hover:text-surface-200',
+            ? 'text-fg-secondary hover:text-fg-secondary'
+            : 'text-fg-muted hover:text-fg-default',
         ]"
         @click="toggleDebugMode" />
       <i
         v-if="debugToolsEnabled"
         v-tooltip.left="hint('Copy agent state')"
-        class="fas fa-copy text-surface-400 hover:text-surface-200 cursor-pointer p-1 text-xs"
+        class="fas fa-copy text-fg-muted hover:text-fg-default cursor-pointer p-1 text-caption"
         @click="copyAgentState" />
       <i
         v-if="hasMessages"
         v-tooltip.left="hint('Clear conversation')"
-        class="fas fa-trash text-surface-400 hover:text-surface-200 cursor-pointer p-1 text-xs"
+        class="fas fa-trash text-fg-muted hover:text-fg-default cursor-pointer p-1 text-caption"
         @click="showClearDialog = true" />
       <i
         v-tooltip.left="hint('Close')"
-        class="fas fa-times text-surface-400 hover:text-surface-200 cursor-pointer p-1 text-xs"
+        class="fas fa-times text-fg-muted hover:text-fg-default cursor-pointer p-1 text-caption"
         @click="closeDrawer" />
     </div>
     <Confirmation

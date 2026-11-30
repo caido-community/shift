@@ -1,6 +1,38 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@reference "tailwindcss/theme.css";
+@reference "@caido/tokens/tokens.css";
+
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../";
+@source "../../node_modules/@caido/primevue/dist/primevue.mjs";
+
+@theme inline {
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --text-sm: var(--text-caption);
+  --text-xl: var(--text-title);
+}
+
+@utility icon-message {
+  font-size: var(--icon-message);
+}
+
+@utility icon-marker {
+  font-size: var(--icon-marker);
+}
+
+@utility z-shift-agents {
+  z-index: 2900;
+}
+
+@utility z-shift-menu {
+  z-index: 3001;
+}
+
+@utility z-shift-popover {
+  z-index: 10001;
+}
 
 .animate-fade-in {
   animation: fadeIn 0.1s ease-in;
@@ -30,13 +62,13 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #3d3d3d;
+  background: var(--color-scrollbar-thumb);
   border-radius: 0 !important;
   -webkit-border-radius: 0 !important;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #4a4a4a;
+  background: var(--color-line-strong);
 }
 
 .scrollbar-hide::-webkit-scrollbar {
@@ -46,4 +78,57 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.bg-agent-expand-enter-active,
+.bg-agent-expand-leave-active {
+  transition: opacity 120ms ease;
+}
+
+.bg-agent-expand-enter-from,
+.bg-agent-expand-leave-to {
+  opacity: 0;
+}
+
+.bg-agent-log-enter {
+  animation: bg-agent-log-slide-in 200ms ease-out both;
+}
+
+@keyframes bg-agent-log-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-top {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -50% center;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer var(--duration) linear infinite;
 }

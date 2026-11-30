@@ -154,16 +154,16 @@ Returns request metadata (id, host, port, path, query, method, isTls, createdAt,
         query: node.query,
         method: node.method,
         isTls: node.isTls,
-        createdAt: (node.createdAt as unknown as Date).toISOString(),
+        createdAt: node.createdAt.toISOString(),
         length: node.length,
-        source: node.source as unknown as string,
+        source: node.source,
         response: isPresent(node.response)
           ? {
               id: node.response.id,
               statusCode: node.response.statusCode,
               length: node.response.length,
               roundtripTime: node.response.roundtripTime,
-              createdAt: (node.response.createdAt as unknown as Date).toISOString(),
+              createdAt: node.response.createdAt.toISOString(),
             }
           : null,
       });

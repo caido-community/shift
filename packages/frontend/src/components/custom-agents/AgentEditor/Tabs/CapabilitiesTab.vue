@@ -30,8 +30,8 @@ const handleAllWorkflowsChange = (value: boolean) => {
     <div class="flex w-full flex-col gap-4 p-4">
       <div class="flex flex-col gap-2">
         <div class="flex flex-col gap-0">
-          <label class="text-base font-medium text-surface-200">Skills</label>
-          <p class="text-sm text-surface-400">
+          <label class="text-body font-medium text-fg-default">Skills</label>
+          <p class="text-caption text-fg-muted">
             Skills provide specialized knowledge to your agent.
           </p>
         </div>
@@ -46,8 +46,8 @@ const handleAllWorkflowsChange = (value: boolean) => {
 
       <div class="flex flex-col gap-2">
         <div class="flex flex-col gap-0">
-          <label class="text-base font-medium text-surface-200">Convert Workflows</label>
-          <p class="text-sm text-surface-400">Limit convert workflows available to this agent.</p>
+          <label class="text-body font-medium text-fg-default">Convert Workflows</label>
+          <p class="text-caption text-fg-muted">Limit convert workflows available to this agent.</p>
         </div>
         <div class="flex items-center gap-2">
           <Checkbox
@@ -57,7 +57,7 @@ const handleAllWorkflowsChange = (value: boolean) => {
             @update:model-value="handleAllWorkflowsChange" />
           <label
             for="all-workflows"
-            class="text-sm text-surface-300">
+            class="text-caption text-fg-subtle">
             Allow access to all convert workflows
           </label>
         </div>
@@ -75,16 +75,16 @@ const handleAllWorkflowsChange = (value: boolean) => {
         <div class="flex flex-col gap-0">
           <label
             for="agent-instructions"
-            class="text-base font-medium text-surface-200">
+            class="text-body font-medium text-fg-default">
             Custom Instructions
           </label>
-          <p class="text-sm text-surface-400">Extra guidance appended to the agent prompt.</p>
+          <p class="text-caption text-fg-muted">Extra guidance appended to the agent prompt.</p>
         </div>
         <Textarea
           id="agent-instructions"
           v-model="instructions"
           rows="8"
-          class="w-full font-mono text-sm" />
+          class="w-full font-mono text-caption" />
       </div>
     </div>
 

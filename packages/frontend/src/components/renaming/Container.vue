@@ -34,8 +34,8 @@ const instructions = computed({
       <template #content>
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold">Session Renaming</h2>
-            <p class="text-sm text-surface-400">Automatically name replay tabs using AI.</p>
+            <h2 class="text-body font-bold">Session Renaming</h2>
+            <p class="text-caption text-fg-muted">Automatically name replay tabs using AI.</p>
           </div>
         </div>
       </template>
@@ -49,21 +49,21 @@ const instructions = computed({
         <div class="p-4 flex flex-col gap-6 overflow-y-auto h-full">
           <div class="flex flex-col gap-2">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Enable Session Renaming</label>
-              <p class="text-sm text-surface-400">Automatically name replay tabs using AI.</p>
+              <label class="text-body font-medium">Enable Session Renaming</label>
+              <p class="text-caption text-fg-muted">Automatically name replay tabs using AI.</p>
             </div>
             <div class="flex items-center gap-2">
               <Checkbox
                 v-model="enabled"
                 binary />
-              <span class="text-sm">Enabled</span>
+              <span class="text-caption">Enabled</span>
             </div>
           </div>
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Rename again after sending</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Rename again after sending</label>
+              <p class="text-caption text-fg-muted">
                 Trigger a second rename when the session is sent in case the request was edited.
               </p>
             </div>
@@ -72,14 +72,14 @@ const instructions = computed({
                 v-model="renameAfterSend"
                 :disabled="!enabled"
                 binary />
-              <span class="text-sm">Also rename after sending the session</span>
+              <span class="text-caption">Also rename after sending the session</span>
             </div>
           </div>
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Explain format in natural language</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Explain format in natural language</label>
+              <p class="text-caption text-fg-muted">
                 Provide guidelines for how tabs should be named.
               </p>
             </div>
@@ -93,8 +93,8 @@ const instructions = computed({
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-col">
-              <label class="text-base font-medium">Model for Renaming</label>
-              <p class="text-sm text-surface-400">
+              <label class="text-body font-medium">Model for Renaming</label>
+              <p class="text-caption text-fg-muted">
                 Select which model to use for session tab names. We recommend using a cheap, small
                 model as this will be called frequently.
               </p>

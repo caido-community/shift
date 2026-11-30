@@ -38,15 +38,15 @@ const {
 </script>
 
 <template>
-  <div class="text-sm animate-fade-in">
+  <div class="text-caption animate-fade-in">
     <div
       v-if="toolState === 'streaming' || toolState === 'pending'"
-      class="flex items-center gap-1.5 h-5 text-surface-300">
+      class="flex items-center gap-1.5 h-5 text-fg-subtle">
       <TextShimmer>
         <template
           v-for="(part, index) in streamingResult"
           :key="index">
-          <span :class="{ 'text-surface-500': part.muted }">
+          <span :class="{ 'text-fg-muted': part.muted }">
             {{ formatToolDisplayText(part.text) }}
           </span>
         </template>
@@ -59,13 +59,13 @@ const {
 
     <div
       v-else-if="toolState === 'error'"
-      class="flex items-center gap-1.5 h-5 text-surface-500">
+      class="flex items-center gap-1.5 h-5 text-fg-muted">
       {{ errorMessage }}
     </div>
 
     <template v-else-if="isExpandable">
       <button
-        class="flex items-center gap-1.5 h-5 min-w-0 max-w-full text-surface-300 group hover:!text-surface-100 transition-colors"
+        class="flex items-center gap-1.5 h-5 min-w-0 max-w-full text-fg-subtle group hover:!text-fg-strong transition-colors"
         @click="toggle">
         <span class="select-none min-w-0 truncate">
           <template
@@ -73,14 +73,14 @@ const {
             :key="index">
             <span
               :class="{
-                'text-surface-500 group-hover:!text-surface-200 transition-colors': part.muted,
+                'text-fg-muted group-hover:!text-fg-default transition-colors': part.muted,
               }">
               {{ formatToolDisplayText(part.text) }}
             </span>
           </template>
         </span>
         <i
-          class="fas fa-chevron-right text-[10px] text-surface-500 transition-all duration-150 ease-in-out ml-1.5 shrink-0"
+          class="fas fa-chevron-right text-caption text-fg-muted transition-all duration-150 ease-in-out ml-1.5 shrink-0"
           :class="[isExpanded ? 'rotate-90 opacity-100' : 'opacity-0 group-hover:!opacity-100']" />
       </button>
 

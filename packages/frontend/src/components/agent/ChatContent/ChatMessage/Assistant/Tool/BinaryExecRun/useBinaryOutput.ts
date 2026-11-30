@@ -120,7 +120,7 @@ export function useBinaryOutput(args: {
     () => toolState.value === "streaming" || toolState.value === "pending"
   );
   const liveOutputDelayPassed = ref(false);
-  let liveOutputDelayTimeout: ReturnType<typeof setTimeout> | undefined;
+  let liveOutputDelayTimeout: Timeout | undefined;
 
   const clearLiveOutputDelayTimeout = () => {
     if (liveOutputDelayTimeout === undefined) {

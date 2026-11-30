@@ -11,8 +11,8 @@ const selectedCollections = defineModel<string[]>("selectedCollections", { requi
 <template>
   <div class="flex w-full flex-col gap-2 p-4">
     <div class="flex flex-col gap-0">
-      <label class="text-base font-medium text-surface-200">Bound Collections</label>
-      <p class="text-sm text-surface-400">
+      <label class="text-body font-medium text-fg-default">Bound Collections</label>
+      <p class="text-caption text-fg-muted">
         Auto-launch this agent for selected replay collections.
       </p>
     </div>

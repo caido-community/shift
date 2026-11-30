@@ -74,7 +74,7 @@ export type API = DefineAPI<{
 export function init(sdk: SDK<API, BackendEvents>) {
   setSDK(sdk);
   initializeStores(sdk).catch((error: unknown) =>
-    console.error(`Failed to initialize stores: ${String(error)}`)
+    sdk.console.error(`Failed to initialize stores: ${String(error)}`)
   );
 
   sdk.events.onProjectChange((_sdk, project) => switchProject(project?.getId()));

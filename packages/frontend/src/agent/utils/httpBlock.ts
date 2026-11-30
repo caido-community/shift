@@ -1,10 +1,10 @@
 import type { RequestDiffLine } from "shared";
 
 const CAIDO_EDITOR_COLORS = {
-  method: "#d2a8ff",
-  version: "#48b685",
-  statusCode: "#b5cea8",
-  headerName: "#fec418",
+  method: "var(--color-syntax-constant)",
+  version: "var(--color-syntax-version)",
+  statusCode: "var(--color-syntax-string)",
+  headerName: "var(--color-syntax-header-name)",
 };
 
 const MARKER = /\[(\/?)HIGHLIGHT\]/;

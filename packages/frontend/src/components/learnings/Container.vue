@@ -53,8 +53,8 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
       <template #content>
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold">Learnings</h2>
-            <p class="text-sm text-surface-400">
+            <h2 class="text-body font-bold">Learnings</h2>
+            <p class="text-caption text-fg-muted">
               Manage project-scoped learnings to share durable insights, IDs, and notes with your
               agents.
             </p>
@@ -88,7 +88,7 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
       <template #content>
         <div class="flex flex-col h-full overflow-hidden">
           <div class="flex items-center justify-between gap-2 p-4 pb-0">
-            <div class="text-sm text-surface-400">
+            <div class="text-caption text-fg-muted">
               {{ rows.length }} learning{{ rows.length === 1 ? "" : "s" }} stored for this project.
             </div>
           </div>
@@ -96,11 +96,11 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
           <div class="flex-1 overflow-hidden p-4">
             <div
               v-if="rows.length === 0"
-              class="flex flex-col items-center justify-center h-full text-center gap-4 p-6 border border-dashed border-surface-700 rounded-lg">
-              <i class="fas fa-lightbulb text-4xl text-surface-300"></i>
+              class="flex flex-col items-center justify-center h-full text-center gap-4 p-6 border border-dashed border-line-subtle rounded">
+              <i class="fas fa-lightbulb icon-message text-fg-subtle"></i>
               <div class="flex flex-col gap-1">
-                <h3 class="text-base font-semibold text-surface-200">No learnings yet</h3>
-                <p class="text-sm text-surface-400">
+                <h3 class="text-body font-bold text-fg-default">No learnings yet</h3>
+                <p class="text-caption text-fg-muted">
                   Capture your first learning below to help the agents remember important context.
                 </p>
               </div>
@@ -142,13 +142,13 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
                       :model-value="draftOf(data.index)"
                       auto-resize
                       rows="3"
-                      class="w-full text-sm"
+                      class="w-full text-caption"
                       placeholder="Update learning..."
                       :disabled="isPending(data.index)"
                       @update:model-value="setDraft(data.index, $event ?? '')"
                       @blur="commitLearning(data.index)"
                       @keydown="handleEditorKeydown($event, data.index)" />
-                    <span class="text-xs text-surface-500">
+                    <span class="text-caption text-fg-muted">
                       Press Ctrl+Enter (or Cmd+Enter) to save without leaving the field.
                     </span>
                   </div>
@@ -171,8 +171,8 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
           </div>
 
           <div class="p-4 pt-0">
-            <div class="flex flex-col gap-3 border border-surface-700 rounded-lg p-4">
-              <label class="text-sm font-medium text-surface-200">Add Learning</label>
+            <div class="flex flex-col gap-3 border border-line-subtle rounded p-4">
+              <label class="text-caption font-medium text-fg-default">Add Learning</label>
               <Textarea
                 v-model="newLearning"
                 auto-resize

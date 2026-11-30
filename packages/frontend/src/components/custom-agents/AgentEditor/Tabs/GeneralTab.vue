@@ -18,7 +18,7 @@ const scope = defineModel<SkillScope>("scope", { required: true });
       <div class="flex flex-col gap-2">
         <label
           for="agent-name"
-          class="text-base font-medium text-surface-200">
+          class="text-body font-medium text-fg-default">
           Name
         </label>
         <InputText
@@ -31,7 +31,7 @@ const scope = defineModel<SkillScope>("scope", { required: true });
       <div class="flex flex-col gap-2">
         <label
           for="agent-description"
-          class="text-base font-medium text-surface-200">
+          class="text-body font-medium text-fg-default">
           Description
         </label>
         <InputText
@@ -44,8 +44,8 @@ const scope = defineModel<SkillScope>("scope", { required: true });
 
     <div class="flex w-full flex-col gap-2">
       <div class="flex flex-col gap-0">
-        <label class="text-base font-medium text-surface-200">Availability</label>
-        <p class="text-sm text-surface-400">Choose where this agent can be used.</p>
+        <label class="text-body font-medium text-fg-default">Availability</label>
+        <p class="text-caption text-fg-muted">Choose where this agent can be used.</p>
       </div>
       <SelectButton
         v-model="scope"

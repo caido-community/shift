@@ -192,7 +192,7 @@ export const RequestSend = tool({
 
     const subscription = sdk.graphql.updatedReplaySession({})[Symbol.asyncIterator]();
     let isWaiting = true;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let timeoutId: Timeout | undefined;
     let onAbort: (() => void) | undefined;
 
     const timeout = new Promise<never>((_, reject) => {

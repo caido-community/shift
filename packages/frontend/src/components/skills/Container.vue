@@ -45,8 +45,8 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
       <template #content>
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold">Skills</h2>
-            <p class="text-sm text-surface-400">
+            <h2 class="text-body font-bold">Skills</h2>
+            <p class="text-caption text-fg-muted">
               Provide specialized knowledge to your custom agents. When no custom agent is selected,
               all skills are used by default. Custom agents let you choose which skills to include.
             </p>
@@ -56,7 +56,7 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
               v-if="hasDynamicSkills"
               v-tooltip.top="'Refresh dynamic skills'"
               icon="fas fa-sync-alt"
-              severity="secondary"
+              severity="contrast"
               size="small"
               label="Refresh"
               :loading="isRefreshing"
@@ -79,16 +79,16 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
         <div
           v-if="isLoading"
           class="flex items-center justify-center h-full">
-          <i class="fas fa-spinner fa-spin text-2xl text-surface-400"></i>
+          <i class="fas fa-spinner fa-spin text-title text-fg-muted"></i>
         </div>
 
         <div
           v-else-if="definitions.length === 0"
           class="flex flex-col items-center justify-center h-full text-center gap-4">
-          <i class="fas fa-book text-4xl text-surface-300"></i>
+          <i class="fas fa-book icon-message text-fg-subtle"></i>
           <div class="flex flex-col gap-1">
-            <h3 class="text-base font-semibold text-surface-200">No Skills</h3>
-            <p class="text-sm text-surface-400">
+            <h3 class="text-body font-bold text-fg-default">No Skills</h3>
+            <p class="text-caption text-fg-muted">
               Create your first skill to enhance agent capabilities.
             </p>
           </div>
@@ -115,7 +115,7 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
           <Column
             field="type"
             header="Type"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
               <Tag
                 :value="data.type === 'static' ? 'Static' : 'Dynamic'"
@@ -125,7 +125,7 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
           <Column
             field="scope"
             header="Scope"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
               <Tag
                 :value="data.scope === 'global' ? 'Global' : 'Project'"
@@ -134,9 +134,9 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
           </Column>
           <Column
             header="Load"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
-              <span class="text-sm text-surface-400">
+              <span class="text-caption text-fg-muted">
                 {{ getAttachModeLabel(data.attachMode) }}
               </span>
             </template>
@@ -145,25 +145,25 @@ const getAttachModeLabel = (attachMode: "always" | "on-demand" | undefined) => {
             <template #body="{ data }">
               <span
                 v-if="data.type === 'dynamic'"
-                class="text-sm text-surface-400">
+                class="text-caption text-fg-muted">
                 {{ data.url }}
               </span>
               <span
                 v-else
-                class="text-sm text-surface-500 italic">
+                class="text-caption text-fg-muted italic">
                 Static content
               </span>
             </template>
           </Column>
           <Column
             header="Actions"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
               <div class="flex items-center justify-end gap-1">
                 <Button
                   v-tooltip.top="'Edit skill'"
                   icon="fas fa-edit"
-                  severity="secondary"
+                  severity="contrast"
                   size="small"
                   text
                   @click="openEditDialog(data)" />

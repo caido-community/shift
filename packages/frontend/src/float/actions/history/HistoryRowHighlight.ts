@@ -79,7 +79,7 @@ export const historyRowHighlightTool = tool({
         return [];
       }
 
-      console.error(`Failed to update history row highlight for metadata ${id}:`, result.reason);
+      sdk.log.error(`Failed to update history row highlight for metadata ${id}:`, result.reason);
       return [id];
     });
 

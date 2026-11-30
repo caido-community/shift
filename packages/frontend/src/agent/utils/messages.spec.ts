@@ -36,7 +36,7 @@ function createUserMessage(text: string, id = "u1"): ShiftMessage {
     id,
     role: "user",
     parts: [{ type: "text", text }],
-  } as ShiftMessage;
+  };
 }
 
 function createAssistantMessage(id = "a1"): ShiftMessage {
@@ -44,7 +44,7 @@ function createAssistantMessage(id = "a1"): ShiftMessage {
     id,
     role: "assistant",
     parts: [{ type: "text", text: "Hello" }],
-  } as ShiftMessage;
+  };
 }
 
 function createAssistantMessageWithTool(id = "a1"): ShiftMessage {
@@ -420,12 +420,12 @@ describe("stripReasoningParts", () => {
 
   it("removes assistant reasoning-only messages", () => {
     const messages: ShiftMessage[] = [
-      { id: "u1", role: "user", parts: [{ type: "text", text: "hello" }] } as ShiftMessage,
+      { id: "u1", role: "user", parts: [{ type: "text", text: "hello" }] },
       {
         id: "a1",
         role: "assistant",
         parts: [{ type: "reasoning", text: "internal", state: "done" }],
-      } as ShiftMessage,
+      },
     ];
 
     const result = stripReasoningParts(messages);
@@ -443,7 +443,7 @@ describe("stripReasoningParts", () => {
           { type: "reasoning", text: "internal", state: "done" },
           { type: "text", text: "visible" },
         ],
-      } as ShiftMessage,
+      },
     ];
 
     const result = stripReasoningParts(messages);

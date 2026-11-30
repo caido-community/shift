@@ -23,7 +23,7 @@ export function parseStoredSettings(loaded: unknown): SettingsModel | undefined 
   }
 
   const defaults = createInitialModel();
-  const settings = { ...defaults, ...loaded } as SettingsModel;
+  const settings = { ...defaults, ...loaded };
   settings.renaming = { ...defaults.renaming, ...settings.renaming };
   settings.featureFlags = { ...defaults.featureFlags, ...settings.featureFlags };
 

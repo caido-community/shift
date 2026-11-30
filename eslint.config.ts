@@ -1,4 +1,4 @@
-import { defaultConfig } from "@caido/eslint-config";
+import { defaultConfig, designPlugin, designRules } from "@caido/eslint-config";
 import globals from "globals";
 
 export default [
@@ -11,6 +11,24 @@ export default [
       globals: {
         ...globals.browser,
       },
+    },
+  },
+  {
+    files: ["packages/frontend/src/**/*.{ts,vue}"],
+    plugins: { design: designPlugin },
+    rules: designRules,
+  },
+  {
+    files: ["packages/frontend/src/**/*.spec.ts"],
+    rules: {
+      "design/no-stock-color": "off",
+      "design/no-raw-color": "off",
+    },
+  },
+  {
+    files: ["packages/frontend/src/components/tutorial/{AgentsIntro,FloatIntro}.vue"],
+    rules: {
+      "design/no-style-block": "off",
     },
   },
 ];

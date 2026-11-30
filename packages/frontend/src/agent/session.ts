@@ -92,7 +92,7 @@ export class AgentSession {
         }
       }
     } catch (error) {
-      console.error("Failed to load agent messages:", error);
+      this.sdk.log.error("Failed to load agent messages:", error);
     }
 
     if (this.disposed) return;
@@ -113,7 +113,7 @@ export class AgentSession {
       selectedCustomAgentId: this.store.selectedCustomAgentId,
     });
     if (result.kind === "Error") {
-      console.error("Failed to persist agent messages:", result.error);
+      this.sdk.log.error("Failed to persist agent messages:", result.error);
     }
   }
 

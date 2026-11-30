@@ -4,12 +4,11 @@ import { describe, expect, it } from "vitest";
 import { type AgentsModel, createInitialModel } from "./model";
 import { update } from "./update";
 
-const createMockMessage = (): ShiftMessage =>
-  ({
-    id: `msg-${Date.now()}`,
-    role: "user",
-    parts: [{ type: "text", text: "Hello" }],
-  }) as ShiftMessage;
+const createMockMessage = (): ShiftMessage => ({
+  id: `msg-${Date.now()}`,
+  role: "user",
+  parts: [{ type: "text", text: "Hello" }],
+});
 
 describe("agents update", () => {
   describe("WRITE_AGENT", () => {

@@ -3,7 +3,7 @@ type ProviderLogo = { viewBox: string; path: string; color?: string };
 export const PROVIDER_LOGOS: Record<string, ProviderLogo> = {
   anthropic: {
     viewBox: "0 0 24 24",
-    color: "#d97757",
+    color: "var(--color-vendor-anthropic)",
     path: "M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z",
   },
   "amazon-bedrock": {
@@ -12,6 +12,7 @@ export const PROVIDER_LOGOS: Record<string, ProviderLogo> = {
   },
   google: {
     viewBox: "0 0 24 24",
+    // eslint-disable-next-line design/no-raw-color -- a provider's own brand colour, which the design system does not name
     color: "#3186ff",
     path: "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81",
   },
@@ -21,6 +22,7 @@ export const PROVIDER_LOGOS: Record<string, ProviderLogo> = {
   },
   openrouter: {
     viewBox: "0 0 24 24",
+    // eslint-disable-next-line design/no-raw-color -- a provider's own brand colour, which the design system does not name
     color: "#c8ff00",
     path: "M18.654 3.87a5.087 5.087 0 110 10.174L23.7 19.09c.64.641.187 1.737-.72 1.737H8.48a8.479 8.479 0 010-16.958h10.175zM8.479 7.26a5.087 5.087 0 100 10.176 5.087 5.087 0 000-10.175z",
   },

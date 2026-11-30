@@ -63,7 +63,7 @@ const onKeydown = (event: KeyboardEvent) => {
 
 <template>
   <div
-    class="fixed bg-surface-800 border border-surface-700 rounded-md p-3 flex flex-col gap-2 shadow-md"
+    class="fixed bg-surface-raised border border-line-subtle rounded p-3 flex flex-col gap-2"
     :style="style"
     @mousedown="onDragMouseDown">
     <div class="flex h-full">
@@ -71,7 +71,7 @@ const onKeydown = (event: KeyboardEvent) => {
         <textarea
           ref="textarea"
           v-model="query"
-          class="w-full h-full text-surface-50 flex-1 resize-none border-none outline-none text-sm rounded-sm bg-surface-800 font-mono scrollbar-hide"
+          class="w-full h-full text-fg-strong flex-1 resize-none border-none outline-none text-caption rounded bg-surface-raised font-mono scrollbar-hide"
           placeholder="Search for JS files"
           :disabled="isRunning"
           autocomplete="off"
@@ -83,7 +83,7 @@ const onKeydown = (event: KeyboardEvent) => {
       </div>
       <div class="w-1/10 flex items-start justify-end p-1">
         <button
-          class="text-surface-400 hover:text-surface-200 text-sm leading-none"
+          class="text-fg-muted hover:text-fg-default text-caption leading-none"
           @click="closeFloat"
           @mousedown.stop>
           ✕
@@ -92,8 +92,8 @@ const onKeydown = (event: KeyboardEvent) => {
     </div>
     <Actions />
     <div
-      class="absolute bottom-0 right-0 w-3 h-3 cursor-nwse-resize hover:bg-secondary-500/50 transition-colors rounded-br-md"
-      :class="{ 'bg-secondary-500/50': isResizing }"
+      class="absolute bottom-0 right-0 w-3 h-3 cursor-nwse-resize hover:bg-fill-secondary/50 transition-colors rounded-br-md"
+      :class="{ 'bg-fill-secondary/50': isResizing }"
       @mousedown="onResizeMouseDown" />
   </div>
 </template>
