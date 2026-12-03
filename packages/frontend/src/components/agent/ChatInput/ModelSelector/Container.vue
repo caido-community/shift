@@ -232,7 +232,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
               aria-label="Search models"
               spellcheck="false"
               autocomplete="off"
-              class="min-w-0 flex-1 border-0 bg-transparent py-1 text-caption text-fg-default outline-none placeholder:text-fg-muted"
+              class="min-w-0 flex-1 border-0 bg-transparent py-1 text-caption text-fg-default outline-none! placeholder:text-fg-muted"
               @keydown.enter.prevent="selectFirstMatch" />
           </div>
           <label

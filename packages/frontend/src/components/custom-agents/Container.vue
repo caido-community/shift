@@ -84,7 +84,7 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
           scrollable
           scroll-height="flex"
           striped-rows
-          class="h-full w-full"
+          class="h-full w-full [&_th]:border-t-0!"
           :pt:wrapper="{ class: 'h-full w-full' }"
           :pt:table="{ class: 'w-full align-top' }"
           :pt:tbody="{ class: 'align-top' }">

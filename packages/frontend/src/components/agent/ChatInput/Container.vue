@@ -46,7 +46,7 @@ const {
           'text-fg-muted': isGenerating || !hasProviderConfigured,
           'cursor-not-allowed': !hasProviderConfigured,
         }"
-        class="border-0 outline-none font-mono resize-none bg-transparent flex-1 text-body focus:outline-none focus:ring-0 overflow-y-auto scrollbar-hide"
+        class="border-0 outline-none! font-mono resize-none bg-transparent flex-1 text-body focus:ring-0 overflow-y-auto scrollbar-hide"
         spellcheck="false"
         autocomplete="off"
         autocorrect="off"

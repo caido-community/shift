@@ -98,7 +98,7 @@ onClickOutside(root, () => {
             v-for="(segment, index) in usage.segments"
             :key="index"
             v-tooltip.top="hint(segment.label, `${formatTokens(segment.tokens)} tokens`)"
-            class="h-3 rounded transition-transform duration-100 hover:scale-y-150 hover:brightness-150"
+            class="h-3 rounded-none transition-transform duration-100 hover:scale-y-150 hover:brightness-150"
             :class="[
               SEGMENT_CLASSES[segment.kind],
               segment.kind === 'turn' || segment.kind === 'latest' ? 'min-w-1.5' : 'min-w-3',
@@ -107,7 +107,7 @@ onClickOutside(root, () => {
           <div
             v-if="freeTokens > 0"
             v-tooltip.top="hint('Free', `${formatTokens(freeTokens)} tokens`)"
-            class="h-3 min-w-1 rounded bg-fill-neutral-subtle"
+            class="h-3 min-w-1 rounded-none bg-fill-neutral-subtle"
             :style="{ flex: `${freeTokens} 1 0` }" />
           <div
             v-tooltip.top="
@@ -116,7 +116,7 @@ onClickOutside(root, () => {
                 `${formatTokens(reservedTokens)} tokens kept free. Shift compacts the conversation before using them`
               )
             "
-            class="h-3 min-w-1 rounded border-l border-dashed border-line-strong bg-surface-raised"
+            class="h-3 min-w-1 rounded-none border-l border-dashed border-line-strong bg-surface-raised"
             :style="{ flex: `${reservedTokens} 1 0` }" />
         </div>
 

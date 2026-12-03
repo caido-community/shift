@@ -113,7 +113,7 @@ const handleNewLearningKeydown = (event: KeyboardEvent) => {
               scrollable
               scroll-height="100%"
               striped-rows
-              class="h-full w-full"
+              class="h-full w-full [&_th]:border-t-0!"
               :pt:wrapper="{ class: 'h-full w-full' }"
               :pt:table="{ class: 'h-full w-full align-top' }">
               <Column class="w-12">

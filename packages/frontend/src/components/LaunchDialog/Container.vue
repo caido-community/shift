@@ -203,7 +203,7 @@ const handleKeydown = (event: KeyboardEvent) => {
         v-model="instructions"
         autofocus
         placeholder="Test this for IDOR"
-        class="min-h-24 w-full rounded border border-line-subtle bg-surface-page px-3 py-2 text-caption text-fg-strong placeholder-fg-muted focus:outline-none focus:ring-1 focus:ring-line-focus" />
+        class="min-h-24 w-full rounded border border-line-subtle bg-surface-page px-3 py-2 text-caption text-fg-strong placeholder-fg-muted outline-none! focus:ring-1 focus:ring-line-focus" />
     </section>
 
     <footer class="flex items-center justify-end gap-2">
