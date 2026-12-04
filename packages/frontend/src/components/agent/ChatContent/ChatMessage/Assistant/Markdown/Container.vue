@@ -15,6 +15,6 @@ const { handleClick } = useMarkdown(() => text);
     v-if="text.length > 0"
     ref="root"
     v-bind="attrs"
-    data-component="markdown"
+    class="shift-markdown"
     @click="handleClick"></div>
 </template>

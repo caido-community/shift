@@ -29,7 +29,7 @@ const { activeHandle, cardStyle, resizeCursorClass, startResize } = useAgentCard
   <!-- eslint-disable design/no-arbitrary-value -- the size clamps to the viewport, which is a measurement rather than a design value -->
   <div
     ref="cardElement"
-    class="relative shrink-0 w-[24rem] max-w-[calc(100vw-2rem)] overflow-hidden bg-surface-raised border border-line-subtle rounded p-2.5 flex flex-col gap-2 animate-fade-in"
+    class="relative shrink-0 w-[24rem] max-w-[calc(100vw-2rem)] overflow-hidden bg-surface-raised border border-line-subtle rounded p-2.5 flex flex-col gap-2 shift-fade-in"
     :class="resizeCursorClass"
     :style="cardStyle">
     <!-- eslint-enable design/no-arbitrary-value -->
@@ -73,7 +73,7 @@ const { activeHandle, cardStyle, resizeCursorClass, startResize } = useAgentCard
       </div>
     </div>
 
-    <Transition name="bg-agent-expand">
+    <Transition name="shift-agent-expand">
       <div
         v-if="expanded"
         class="flex min-h-0 flex-1 flex-col gap-2">
@@ -88,11 +88,11 @@ const { activeHandle, cardStyle, resizeCursorClass, startResize } = useAgentCard
         <div
           v-if="agent.logs.length > 0"
           ref="logsContainer"
-          class="min-h-0 flex-1 overflow-y-auto custom-scrollbar scroll-smooth rounded border border-line-subtle/60 bg-surface-page/30 px-2.5 py-1.5">
+          class="min-h-0 flex-1 overflow-y-auto shift-scrollbar scroll-smooth rounded border border-line-subtle/60 bg-surface-page/30 px-2.5 py-1.5">
           <div
             v-for="log in agent.logs"
             :key="log.id"
-            class="bg-agent-log-enter min-w-0 truncate text-caption leading-6"
+            class="shift-agent-log-enter min-w-0 truncate text-caption leading-6"
             :class="logTextClass(log)">
             <template
               v-for="(part, index) in log.parts"

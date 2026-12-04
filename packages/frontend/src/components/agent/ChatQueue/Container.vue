@@ -7,7 +7,7 @@ const { hasQueue, queuedMessages, sendNow, remove } = useQueue();
 <template>
   <div
     v-if="hasQueue"
-    class="p-4 bg-surface-page border-t border-line-subtle animate-fade-in">
+    class="p-4 bg-surface-page border-t border-line-subtle shift-fade-in">
     <div class="flex items-center gap-2 mb-3">
       <i class="fas fa-layer-group text-fg-muted text-caption" />
       <span class="text-fg-subtle font-mono text-caption font-medium">Messages Queue</span>
@@ -17,7 +17,7 @@ const { hasQueue, queuedMessages, sendNow, remove } = useQueue();
       <div
         v-for="msg in queuedMessages"
         :key="msg.id"
-        class="flex items-center gap-2 animate-fade-in group">
+        class="flex items-center gap-2 shift-fade-in group">
         <span class="text-fg-subtle text-caption font-mono leading-5 truncate flex-1">
           {{ msg.text }}
         </span>

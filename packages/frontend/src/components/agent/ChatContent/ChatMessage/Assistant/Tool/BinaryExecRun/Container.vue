@@ -38,7 +38,7 @@ const {
 </script>
 
 <template>
-  <div class="text-caption animate-fade-in">
+  <div class="text-caption shift-fade-in">
     <div
       v-if="toolState === 'streaming' || toolState === 'pending'"
       class="flex items-center gap-1.5 h-5 text-fg-subtle">

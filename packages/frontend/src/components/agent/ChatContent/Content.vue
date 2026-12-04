@@ -63,7 +63,7 @@ watch(
   <div class="relative flex flex-col">
     <div
       ref="container"
-      class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-2 custom-scrollbar pb-4">
+      class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-2 shift-scrollbar pb-4">
       <ChatMessage
         v-for="message in messages"
         :key="message.id"

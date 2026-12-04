@@ -33,7 +33,7 @@ function formatBytes(bytes: number): string {
         truncated ({{ formatBytes(stream.bytes) }})
       </div>
       <pre
-        class="max-h-48 overflow-y-auto custom-scrollbar px-2.5 py-1.5 text-fg-subtle text-caption font-mono whitespace-pre-wrap break-words m-0 select-text"
+        class="max-h-48 overflow-y-auto shift-scrollbar px-2.5 py-1.5 text-fg-subtle text-caption font-mono whitespace-pre-wrap break-words m-0 select-text"
         >{{ stream.text }}</pre
       >
     </div>

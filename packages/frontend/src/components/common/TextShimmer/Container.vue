@@ -41,7 +41,7 @@ const shimmerStyle = computed(() => ({
 
 <template>
   <span
-    class="relative inline-block bg-clip-text text-transparent animate-shimmer"
+    class="relative inline-block bg-clip-text text-transparent shift-shimmer"
     :style="shimmerStyle">
     <slot />
   </span>

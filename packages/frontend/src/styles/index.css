@@ -34,11 +34,11 @@
   z-index: 10001;
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.1s ease-in;
+.shift-fade-in {
+  animation: shift-fade-in 0.1s ease-in;
 }
 
-@keyframes fadeIn {
+@keyframes shift-fade-in {
   from {
     opacity: 0;
   }
@@ -47,54 +47,54 @@
   }
 }
 
-.custom-scrollbar {
+.shift-scrollbar {
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
+.shift-scrollbar::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
+.shift-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
+.shift-scrollbar::-webkit-scrollbar-thumb {
   background: var(--color-scrollbar-thumb);
   border-radius: 0 !important;
   -webkit-border-radius: 0 !important;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+.shift-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--color-line-strong);
 }
 
-.scrollbar-hide::-webkit-scrollbar {
+.shift-scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-.scrollbar-hide {
+.shift-scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.bg-agent-expand-enter-active,
-.bg-agent-expand-leave-active {
+.shift-agent-expand-enter-active,
+.shift-agent-expand-leave-active {
   transition: opacity 120ms ease;
 }
 
-.bg-agent-expand-enter-from,
-.bg-agent-expand-leave-to {
+.shift-agent-expand-enter-from,
+.shift-agent-expand-leave-to {
   opacity: 0;
 }
 
-.bg-agent-log-enter {
-  animation: bg-agent-log-slide-in 200ms ease-out both;
+.shift-agent-log-enter {
+  animation: shift-agent-log-slide-in 200ms ease-out both;
 }
 
-@keyframes bg-agent-log-slide-in {
+@keyframes shift-agent-log-slide-in {
   from {
     opacity: 0;
     transform: translateY(4px);
@@ -105,7 +105,7 @@
   }
 }
 
-.fade-top {
+.shift-fade-top {
   -webkit-mask-image: linear-gradient(
     to top,
     black 0%,
@@ -120,7 +120,7 @@
   );
 }
 
-@keyframes shimmer {
+@keyframes shift-shimmer-move {
   from {
     background-position: 150% center;
   }
@@ -129,6 +129,6 @@
   }
 }
 
-.animate-shimmer {
-  animation: shimmer var(--duration) linear infinite;
+.shift-shimmer {
+  animation: shift-shimmer-move var(--duration) linear infinite;
 }

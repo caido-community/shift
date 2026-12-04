@@ -71,7 +71,7 @@ const onKeydown = (event: KeyboardEvent) => {
         <textarea
           ref="textarea"
           v-model="query"
-          class="w-full h-full text-fg-strong flex-1 resize-none border-none outline-none! text-caption rounded bg-surface-raised font-mono scrollbar-hide"
+          class="w-full h-full text-fg-strong flex-1 resize-none border-none outline-none! text-caption rounded bg-surface-raised font-mono shift-scrollbar-hide"
           placeholder="Search for JS files"
           :disabled="isRunning"
           autocomplete="off"

@@ -1,4 +1,4 @@
-[data-component="markdown"] {
+.shift-markdown {
   font-size: 0.875rem;
   line-height: 1.6;
   white-space: normal;
@@ -193,7 +193,7 @@
   }
 }
 
-* + [data-component="markdown"].is-answer,
-[data-component="markdown"].is-answer + * {
+* + .shift-markdown.is-answer,
+.shift-markdown.is-answer + * {
   margin-top: 0.35rem;
 }

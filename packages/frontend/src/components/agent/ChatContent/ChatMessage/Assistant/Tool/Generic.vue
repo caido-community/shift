@@ -76,7 +76,7 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div class="text-caption animate-fade-in min-w-0">
+  <div class="text-caption shift-fade-in min-w-0">
     <component
       :is="isClickable ? 'button' : 'div'"
       class="flex items-center h-5 text-fg-subtle min-w-0 max-w-full"

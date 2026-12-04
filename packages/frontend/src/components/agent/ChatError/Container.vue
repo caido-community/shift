@@ -7,7 +7,7 @@ const { message, retry, copyTrace } = useError();
 </script>
 
 <template>
-  <div class="bg-surface-page/70 border-t border-line-subtle animate-fade-in">
+  <div class="bg-surface-page/70 border-t border-line-subtle shift-fade-in">
     <div class="flex items-center justify-between p-3 bg-surface-page border-b border-line-subtle">
       <div class="flex items-center gap-2">
         <i class="fas fa-exclamation-triangle text-fg-danger text-caption" />

@@ -181,7 +181,7 @@ const railButtonClass = (active: boolean, enabled = true) => [
         :class="[popoverClass, 'flex h-80 w-64 flex-row']"
         @mousedown.stop>
         <div
-          class="scrollbar-hide flex w-12 shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-line-subtle bg-surface-raised/40 py-1.5">
+          class="shift-scrollbar-hide flex w-12 shrink-0 flex-col items-center gap-0.5 overflow-y-auto border-r border-line-subtle bg-surface-raised/40 py-1.5">
           <template v-if="recentModels.length > 0">
             <button
               v-tooltip.right="hint('Recent')"

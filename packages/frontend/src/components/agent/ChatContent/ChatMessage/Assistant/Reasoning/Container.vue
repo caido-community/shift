@@ -72,7 +72,7 @@ watch(
     <div
       v-if="isStreaming && hasContent && text"
       ref="streamingContainer"
-      class="max-h-48 overflow-y-auto fade-top scrollbar-hide scroll-smooth">
+      class="max-h-48 overflow-y-auto shift-fade-top shift-scrollbar-hide scroll-smooth">
       <div class="text-fg-muted">
         <Markdown :text="text" />
       </div>
@@ -80,7 +80,7 @@ watch(
 
     <div
       v-if="!isStreaming && showReasoning && hasContent && text"
-      class="max-h-48 overflow-y-auto scrollbar-hide py-0.5">
+      class="max-h-48 overflow-y-auto shift-scrollbar-hide py-0.5">
       <div class="text-fg-muted">
         <Markdown :text="text" />
       </div>

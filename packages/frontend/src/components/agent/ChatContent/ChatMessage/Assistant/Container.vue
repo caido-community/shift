@@ -52,14 +52,14 @@ const canCopy = computed(() => metadata.value?.state !== "streaming" && text.val
 <template>
   <div
     v-if="processedParts.length > 0"
-    class="group/message animate-fade-in text-fg-danger px-2.5 font-mono flex flex-col gap-1.5">
+    class="group/message shift-fade-in text-fg-danger px-2.5 font-mono flex flex-col gap-1.5">
     <template
       v-for="(processed, index) in processedParts"
       :key="processed.index">
       <Markdown
         v-if="processed.part.type === 'text'"
         :text="processed.part.text.trim()"
-        class="is-answer animate-fade-in" />
+        class="is-answer shift-fade-in" />
 
       <ChatMessageReasoning
         v-else-if="processed.part.type === 'reasoning'"
@@ -91,7 +91,7 @@ const canCopy = computed(() => metadata.value?.state !== "streaming" && text.val
 
     <TextShimmer
       v-if="isWaitingForNextPart"
-      class="font-mono select-none text-fg-subtle text-caption animate-fade-in w-fit"
+      class="font-mono select-none text-fg-subtle text-caption shift-fade-in w-fit"
       >{{ processingText }}</TextShimmer
     >
 
