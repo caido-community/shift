@@ -33,42 +33,42 @@ const handleOpenAgents = () => {
     header="Collection Auto-Run Removed"
     :closable="false"
     :close-on-escape="false"
-    :style="{ width: '40rem' }">
+    class="w-dialog-md">
     <div class="flex flex-col gap-4">
-      <p class="text-sm text-surface-300">
+      <p class="text-caption text-fg-subtle">
         Shift removed the legacy skill collection auto-run behavior in this release. The bindings
         below were cleaned up and those skills will no longer auto-run when a replay session lands
         in that collection.
       </p>
 
-      <p class="text-sm text-surface-300">
+      <p class="text-caption text-fg-subtle">
         Collection-based automation now belongs to custom agents. Create or update an agent and bind
         the collection there to restore the old workflow.
       </p>
 
       <div
         v-if="hasVisibleEntries"
-        class="flex max-h-60 flex-col gap-2 overflow-y-auto rounded-md border border-surface-700 bg-surface-900/40 p-3">
+        class="flex max-h-60 flex-col gap-2 overflow-y-auto rounded border border-line-subtle bg-surface-page/40 p-3">
         <div
           v-for="entry in summary.entries"
           :key="`${entry.skillId}-${entry.collectionName}`"
-          class="rounded-md border border-surface-700/80 bg-surface-800/50 px-3 py-2">
+          class="rounded border border-line-subtle/80 bg-surface-raised/50 px-3 py-2">
           <div class="flex items-center justify-between gap-4">
-            <span class="font-medium text-surface-100">{{ entry.title }}</span>
-            <span class="text-xs uppercase tracking-wide text-surface-400">
+            <span class="font-medium text-fg-strong">{{ entry.title }}</span>
+            <span class="text-caption uppercase text-fg-muted">
               {{ entry.scope === "global" ? "Global" : "Project" }}
             </span>
           </div>
-          <p class="mt-1 text-sm text-surface-300">
+          <p class="mt-1 text-caption text-fg-subtle">
             Previously auto-ran in
-            <span class="font-mono text-surface-100">{{ entry.collectionName }}</span>
+            <span class="font-mono text-fg-strong">{{ entry.collectionName }}</span>
           </p>
         </div>
       </div>
 
       <p
         v-if="summary.hiddenProjectScopedCount > 0"
-        class="text-sm text-surface-400">
+        class="text-caption text-fg-muted">
         {{ summary.hiddenProjectScopedCount }}
         project-scoped skill{{ summary.hiddenProjectScopedCount === 1 ? "" : "s" }} from other
         projects were also cleaned up.
@@ -79,7 +79,7 @@ const handleOpenAgents = () => {
       <div class="flex items-center justify-end gap-2">
         <Button
           label="Dismiss"
-          severity="secondary"
+          severity="contrast"
           text
           @click="handleDismiss" />
         <Button

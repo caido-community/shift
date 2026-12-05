@@ -1,12 +1,44 @@
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@reference "tailwindcss/theme.css";
+@reference "@caido/tokens/tokens.css";
 
-.animate-fade-in {
-  animation: fadeIn 0.1s ease-in;
+@import "tailwindcss/utilities.css" source(none);
+
+@source "../";
+@source "../../node_modules/@caido/primevue/dist/primevue.mjs";
+
+@theme inline {
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --text-sm: var(--text-caption);
+  --text-xl: var(--text-title);
 }
 
-@keyframes fadeIn {
+@utility icon-message {
+  font-size: var(--icon-message);
+}
+
+@utility icon-marker {
+  font-size: var(--icon-marker);
+}
+
+@utility z-shift-agents {
+  z-index: 2900;
+}
+
+@utility z-shift-menu {
+  z-index: 3001;
+}
+
+@utility z-shift-popover {
+  z-index: 10001;
+}
+
+.shift-fade-in {
+  animation: shift-fade-in 0.1s ease-in;
+}
+
+@keyframes shift-fade-in {
   from {
     opacity: 0;
   }
@@ -15,35 +47,88 @@
   }
 }
 
-.custom-scrollbar {
+.shift-scrollbar {
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
+.shift-scrollbar::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
+.shift-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #3d3d3d;
+.shift-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
   border-radius: 0 !important;
   -webkit-border-radius: 0 !important;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #4a4a4a;
+.shift-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-line-strong);
 }
 
-.scrollbar-hide::-webkit-scrollbar {
+.shift-scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-.scrollbar-hide {
+.shift-scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.shift-agent-expand-enter-active,
+.shift-agent-expand-leave-active {
+  transition: opacity 120ms ease;
+}
+
+.shift-agent-expand-enter-from,
+.shift-agent-expand-leave-to {
+  opacity: 0;
+}
+
+.shift-agent-log-enter {
+  animation: shift-agent-log-slide-in 200ms ease-out both;
+}
+
+@keyframes shift-agent-log-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shift-fade-top {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@keyframes shift-shimmer-move {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -50% center;
+  }
+}
+
+.shift-shimmer {
+  animation: shift-shimmer-move var(--duration) linear infinite;
 }

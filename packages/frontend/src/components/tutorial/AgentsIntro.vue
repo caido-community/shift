@@ -1,4 +1,5 @@
 <template>
+  <!-- eslint-disable design/no-raw-color, design/no-inline-style -- exported Excalidraw artwork with its own palette and embedded font, not interface colour -->
   <svg
     version="1.1"
     xmlns="http://www.w3.org/2000/svg"

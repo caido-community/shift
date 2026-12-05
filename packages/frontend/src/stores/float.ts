@@ -68,7 +68,7 @@ export const useFloatStore = defineStore("float", () => {
             return;
           }
 
-          console.error(result.error);
+          sdk.log.error(result.error);
           sdk.window.showToast(result.error, {
             variant: "error",
           });

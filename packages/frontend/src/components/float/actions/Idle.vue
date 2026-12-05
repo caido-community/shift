@@ -20,7 +20,7 @@ const { models, model } = useModelSetting("floatModel", "float");
     <Button
       severity="tertiary"
       icon="fas fa-arrow-circle-up"
-      class="hover:text-white"
+      class="hover:text-fg-strong"
       :disabled="!canSendMessage"
       :pt:root="{
         style: {

@@ -1,11 +1,11 @@
-[data-component="markdown"] {
+.shift-markdown {
   font-size: 0.875rem;
   line-height: 1.6;
   white-space: normal;
   overflow-wrap: anywhere;
 
   &.is-answer {
-    color: color-mix(in srgb, var(--p-surface-0) 93%, transparent);
+    color: color-mix(in srgb, var(--color-fg-strong) 93%, transparent);
 
     strong,
     b,
@@ -15,7 +15,7 @@
     h4,
     h5,
     h6 {
-      color: var(--p-surface-0);
+      color: var(--color-fg-strong);
     }
   }
 
@@ -50,7 +50,7 @@
   }
 
   li::marker {
-    color: var(--p-surface-400);
+    color: var(--color-fg-muted);
     font-variant-numeric: tabular-nums;
   }
 
@@ -93,7 +93,7 @@
 
   a {
     text-decoration: underline;
-    text-decoration-color: var(--p-surface-500);
+    text-decoration-color: var(--color-line-strong);
     text-underline-offset: 0.2em;
   }
 
@@ -102,22 +102,22 @@
   }
 
   blockquote {
-    border-left: 2px solid var(--p-surface-600);
+    border-left: 2px solid var(--color-line-default);
     padding-left: 0.9em;
-    color: var(--p-surface-300);
+    color: var(--color-fg-subtle);
   }
 
   hr {
     border: none;
-    border-top: 1px solid var(--p-surface-700);
+    border-top: 1px solid var(--color-line-subtle);
   }
 
   pre {
     padding: 0.7em 0.85em;
     border-radius: 8px;
     overflow: hidden;
-    background: var(--p-surface-900);
-    border: 1px solid var(--p-surface-700);
+    background: var(--color-surface-page);
+    border: 1px solid var(--color-line-subtle);
     white-space: pre-wrap;
     word-wrap: break-word;
     font-size: 0.93em;
@@ -127,7 +127,7 @@
   pre mark {
     color: inherit;
     border-radius: 2px;
-    background: hsl(var(--c-secondary-400) / 0.32);
+    background: color-mix(in srgb, var(--color-fill-secondary) 32%, transparent);
   }
 
   .code-block {
@@ -143,7 +143,7 @@
     border: none;
     background: none;
     font-size: 0.75rem;
-    color: var(--p-surface-400);
+    color: var(--color-fg-muted);
     cursor: pointer;
     opacity: 0;
     transition: opacity 0.15s;
@@ -154,14 +154,14 @@
   }
 
   .code-block > button:hover {
-    color: var(--p-surface-200);
+    color: var(--color-fg-default);
   }
 
   :not(pre) > code {
     font-size: 0.93em;
     padding: 0.1em 0.35em;
     border-radius: 5px;
-    background: color-mix(in srgb, var(--p-surface-700) 70%, transparent);
+    background: var(--color-surface-hover);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
@@ -174,7 +174,7 @@
 
   th,
   td {
-    border-bottom: 1px solid var(--p-surface-700);
+    border-bottom: 1px solid var(--color-line-subtle);
     padding: 0.45em 0.6em 0.45em 0;
     text-align: left;
     vertical-align: top;
@@ -182,7 +182,7 @@
 
   th {
     font-weight: 500;
-    color: var(--p-surface-400);
+    color: var(--color-fg-muted);
   }
 
   img {
@@ -193,7 +193,7 @@
   }
 }
 
-* + [data-component="markdown"].is-answer,
-[data-component="markdown"].is-answer + * {
+* + .shift-markdown.is-answer,
+.shift-markdown.is-answer + * {
   margin-top: 0.35rem;
 }

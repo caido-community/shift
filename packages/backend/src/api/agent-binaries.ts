@@ -1,6 +1,6 @@
 import { Buffer } from "buffer";
-import { spawn } from "child_process";
-import { accessSync, constants as fsConstants, statSync } from "fs";
+import { type ChildProcess, spawn } from "child_process";
+import { accessSync, constants as fsConstants, type Stats, statSync } from "fs";
 import * as path from "path";
 
 import {
@@ -24,7 +24,7 @@ import {
 } from "./agent-binaries.utils";
 
 const EXEC_TIMEOUT_MS = 30_000;
-const runningExecutions = new Map<string, ReturnType<typeof spawn>>();
+const runningExecutions = new Map<string, ChildProcess>();
 
 function emitBinaryLogChunk(
   sdk: BackendSDK,
@@ -108,7 +108,7 @@ async function runBinary(
           return;
         }
 
-        console.error(`Unexpected error on child stdin: ${error.message}`);
+        sdk.console.error(`Unexpected error on child stdin: ${error.message}`);
         finish({
           code: undefined,
           signal: undefined,
@@ -192,7 +192,7 @@ export async function executeAgentBinary(
       return Result.err("Binary path must be absolute");
     }
 
-    let stats: ReturnType<typeof statSync>;
+    let stats: Stats;
     try {
       stats = statSync(binaryPath);
     } catch {

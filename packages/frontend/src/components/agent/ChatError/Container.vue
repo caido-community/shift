@@ -7,11 +7,11 @@ const { message, retry, copyTrace } = useError();
 </script>
 
 <template>
-  <div class="bg-surface-900/70 border-t border-surface-700 animate-fade-in">
-    <div class="flex items-center justify-between p-3 bg-surface-900 border-b border-surface-700">
+  <div class="bg-surface-page/70 border-t border-line-subtle shift-fade-in">
+    <div class="flex items-center justify-between p-3 bg-surface-page border-b border-line-subtle">
       <div class="flex items-center gap-2">
-        <i class="fas fa-exclamation-triangle text-red-400 text-sm" />
-        <span class="text-red-300 font-mono text-sm font-medium">Error</span>
+        <i class="fas fa-exclamation-triangle text-fg-danger text-caption" />
+        <span class="text-fg-danger font-mono text-caption font-medium">Error</span>
       </div>
       <div class="flex items-center">
         <Button
@@ -20,22 +20,22 @@ const { message, retry, copyTrace } = useError();
           icon="fas fa-copy"
           size="small"
           severity="info"
-          class="text-xs"
+          class="text-caption"
           @click="copyTrace" />
         <Button
           label="Retry"
           icon="fas fa-redo"
           text
           size="small"
-          severity="secondary"
-          class="text-xs"
+          severity="contrast"
+          class="text-caption"
           @click="retry" />
       </div>
     </div>
 
     <div class="p-4 max-h-40 overflow-y-auto">
       <pre
-        class="text-surface-400 text-sm font-mono leading-5 whitespace-pre-wrap break-words m-0 select-text"
+        class="text-fg-muted text-caption font-mono leading-5 whitespace-pre-wrap break-words m-0 select-text"
         >{{ message }}</pre
       >
     </div>

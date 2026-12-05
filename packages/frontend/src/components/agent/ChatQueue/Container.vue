@@ -7,29 +7,29 @@ const { hasQueue, queuedMessages, sendNow, remove } = useQueue();
 <template>
   <div
     v-if="hasQueue"
-    class="p-4 bg-surface-900 border-t border-surface-700 animate-fade-in">
+    class="p-4 bg-surface-page border-t border-line-subtle shift-fade-in">
     <div class="flex items-center gap-2 mb-3">
-      <i class="fas fa-layer-group text-surface-400 text-sm" />
-      <span class="text-surface-300 font-mono text-sm font-medium">Messages Queue</span>
+      <i class="fas fa-layer-group text-fg-muted text-caption" />
+      <span class="text-fg-subtle font-mono text-caption font-medium">Messages Queue</span>
     </div>
 
     <div class="space-y-2 max-h-40 overflow-y-auto">
       <div
         v-for="msg in queuedMessages"
         :key="msg.id"
-        class="flex items-center gap-2 animate-fade-in group">
-        <span class="text-surface-300 text-sm font-mono leading-5 truncate flex-1">
+        class="flex items-center gap-2 shift-fade-in group">
+        <span class="text-fg-subtle text-caption font-mono leading-5 truncate flex-1">
           {{ msg.text }}
         </span>
         <button
           type="button"
-          class="text-xs text-surface-400 hover:text-surface-300 font-mono shrink-0 transition-colors"
+          class="text-caption text-fg-muted hover:text-fg-subtle font-mono shrink-0 transition-colors"
           @click="sendNow(msg.id)">
           send now
         </button>
         <button
           type="button"
-          class="text-xs text-surface-500 hover:text-surface-300 font-mono shrink-0 transition-colors"
+          class="text-caption text-fg-muted hover:text-fg-subtle font-mono shrink-0 transition-colors"
           @click="remove(msg.id)">
           <i class="fas fa-times" />
         </button>

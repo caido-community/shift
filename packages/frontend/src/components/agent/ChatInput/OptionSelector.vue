@@ -60,17 +60,15 @@ const onOptionEnter = (option: Option, event: MouseEvent) => {
     <button
       type="button"
       :class="[
-        'flex items-center gap-1.5 px-1 py-1 text-sm rounded transition-colors cursor-pointer',
-        muted
-          ? 'text-surface-500 hover:text-surface-300'
-          : 'text-surface-400 hover:text-surface-200',
-        isOpen ? (muted ? 'text-surface-300' : 'text-surface-200') : '',
+        'flex items-center gap-1.5 px-1 py-1 text-caption rounded transition-colors cursor-pointer',
+        muted ? 'text-fg-muted hover:text-fg-subtle' : 'text-fg-muted hover:text-fg-default',
+        isOpen ? (muted ? 'text-fg-subtle' : 'text-fg-default') : '',
       ]"
       @click="toggle">
-      <span class="truncate max-w-[120px]">{{ selectedLabel }}</span>
+      <span class="truncate max-w-30">{{ selectedLabel }}</span>
       <i
         :class="[
-          'fas fa-chevron-down transition-transform text-[8px] text-surface-600',
+          'fas fa-chevron-down transition-transform icon-marker text-fg-muted',
           isOpen ? 'rotate-180' : '',
         ]" />
     </button>
@@ -84,7 +82,7 @@ const onOptionEnter = (option: Option, event: MouseEvent) => {
       leave-to-class="opacity-0 scale-95">
       <div
         v-if="isOpen"
-        class="absolute bottom-full mb-1 left-0 z-[10001] w-max min-w-32 max-w-56 rounded-lg border border-surface-700 bg-surface-900 shadow-xl">
+        class="absolute bottom-full mb-1 left-0 z-shift-popover w-max min-w-32 max-w-56 rounded border border-line-subtle bg-surface-page">
         <div class="relative">
           <div class="max-h-64 overflow-y-auto py-1">
             <button
@@ -92,10 +90,10 @@ const onOptionEnter = (option: Option, event: MouseEvent) => {
               :key="option.value"
               type="button"
               :class="[
-                'w-full px-3 py-1.5 text-left text-sm transition-colors',
+                'w-full px-3 py-1.5 text-left text-caption transition-colors',
                 option.value === selected
-                  ? 'bg-surface-700/50 text-surface-100'
-                  : 'text-surface-300 hover:bg-surface-800 hover:text-surface-100',
+                  ? 'bg-surface-hover text-fg-strong'
+                  : 'text-fg-subtle hover:bg-surface-raised hover:text-fg-strong',
               ]"
               @mouseenter="onOptionEnter(option, $event)"
               @mouseleave="hovered = undefined"
@@ -104,7 +102,7 @@ const onOptionEnter = (option: Option, event: MouseEvent) => {
                 <span class="truncate">{{ option.label }}</span>
                 <i
                   v-if="option.value === selected"
-                  class="fas fa-check text-xs text-surface-400 shrink-0" />
+                  class="fas fa-check text-caption text-fg-muted shrink-0" />
               </div>
             </button>
           </div>
@@ -118,7 +116,7 @@ const onOptionEnter = (option: Option, event: MouseEvent) => {
             <div
               v-if="hovered !== undefined"
               :style="{ top: `${hovered.top}px` }"
-              class="absolute right-full top-0 mr-1 w-max max-w-96 -translate-y-1/2 rounded-lg border border-surface-700 bg-surface-900 px-3 py-2.5 text-[13px] text-surface-300 shadow-xl leading-relaxed whitespace-normal">
+              class="absolute right-full top-0 mr-1 w-max max-w-96 -translate-y-1/2 rounded border border-line-subtle bg-surface-page px-3 py-2.5 text-body text-fg-subtle whitespace-normal">
               {{ hovered.description }}
             </div>
           </Transition>

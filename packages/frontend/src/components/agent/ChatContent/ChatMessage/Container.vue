@@ -38,7 +38,7 @@ const hasVisibleContent = computed(() => {
 <template>
   <div
     v-if="hasVisibleContent"
-    class="whitespace-pre-wrap break-words select-text text-sm">
+    class="whitespace-pre-wrap break-words select-text text-caption">
     <template v-if="!debugMode">
       <ChatMessageUser
         v-if="message.role === 'user'"
@@ -50,7 +50,7 @@ const hasVisibleContent = computed(() => {
     </template>
     <pre
       v-else
-      class="text-xs text-surface-300 bg-surface-900 p-2 rounded border border-surface-700 overflow-x-auto"
+      class="text-caption text-fg-subtle bg-surface-page p-2 rounded border border-line-subtle overflow-x-auto"
       >{{ message }}</pre
     >
   </div>

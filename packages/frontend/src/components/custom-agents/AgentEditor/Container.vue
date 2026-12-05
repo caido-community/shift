@@ -90,13 +90,13 @@ const handleSave = () => {
       :pt:body="{ class: 'p-4' }">
       <template #content>
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold">
+          <h2 class="text-body font-bold">
             {{ formTitle }}
           </h2>
           <div class="flex items-center gap-2">
             <Button
               label="Cancel"
-              severity="secondary"
+              severity="contrast"
               text
               size="small"
               @click="handleCancel" />

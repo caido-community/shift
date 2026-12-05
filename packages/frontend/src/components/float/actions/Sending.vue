@@ -11,12 +11,12 @@ const generatingText = useAnimatedDots("Generating", true);
 
 <template>
   <div class="w-full h-5 flex items-center justify-between">
-    <TextShimmer class="text-xs font-mono">{{ generatingText }}</TextShimmer>
+    <TextShimmer class="text-caption font-mono">{{ generatingText }}</TextShimmer>
 
     <Button
       severity="tertiary"
       icon="fas fa-stop-circle"
-      class="hover:text-white"
+      class="hover:text-fg-strong"
       :pt:root="{
         style: {
           width: 'fit-content',

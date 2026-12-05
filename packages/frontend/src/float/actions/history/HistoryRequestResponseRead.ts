@@ -141,7 +141,7 @@ export const historyRequestResponseReadTool = tool({
 
         requestToRowId.set(interceptEntry.request.id, rowId);
       } catch (error) {
-        console.error(`Failed to read history row ${rowId}:`, error);
+        sdk.log.error(`Failed to read history row ${rowId}:`, error);
         failedRows.push(toFailure(rowId, error));
       }
     }
@@ -193,7 +193,7 @@ export const historyRequestResponseReadTool = tool({
 
         entries.push(entry);
       } catch (error) {
-        console.error(`Failed to read request ${requestId}:`, error);
+        sdk.log.error(`Failed to read request ${requestId}:`, error);
         failedRequests.push(toFailure(requestId, error));
       }
     }

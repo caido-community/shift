@@ -18,10 +18,10 @@ const SHIFT_COLLECTION_INDICATOR_ID = `${BASE_INDICATOR_CLASS}-shift-collection`
 
 const getIconFromChatStatus = (status: ChatStatus): string => {
   if (status === "error") {
-    return "fas fa-wand-magic-sparkles c-text-error-500";
+    return "fas fa-wand-magic-sparkles text-fg-danger";
   }
   if (status === "streaming" || status === "submitted") {
-    return "fas fa-wand-magic-sparkles c-text-success-500";
+    return "fas fa-wand-magic-sparkles text-fg-success";
   }
   return "fas fa-wand-magic-sparkles";
 };

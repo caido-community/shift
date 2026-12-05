@@ -98,7 +98,7 @@ export async function generateName(
     return Result.ok(result.output.name);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(error);
+    sdk.log.error(error);
     return Result.err(message);
   }
 }

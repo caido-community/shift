@@ -36,8 +36,8 @@ const handleSaveBinary = (binary: AgentEditorBinary) => {
   <div class="flex w-full flex-col gap-3">
     <div class="flex items-center justify-between px-4">
       <div class="flex flex-col gap-0">
-        <span class="text-base font-medium text-surface-200">Whitelisted Binaries</span>
-        <p class="text-sm text-surface-400">Allowlisted executables for binary tools.</p>
+        <span class="text-body font-medium text-fg-default">Whitelisted Binaries</span>
+        <p class="text-caption text-fg-muted">Allowlisted executables for binary tools.</p>
       </div>
       <Button
         label="Add Binary"
@@ -57,7 +57,7 @@ const handleSaveBinary = (binary: AgentEditorBinary) => {
         field="path"
         header="Path">
         <template #body="{ data }">
-          <span class="font-mono text-xs text-surface-300">
+          <span class="font-mono text-caption text-fg-subtle">
             {{ data.path }}
           </span>
         </template>
@@ -66,25 +66,25 @@ const handleSaveBinary = (binary: AgentEditorBinary) => {
         <template #body="{ data }">
           <span
             v-if="data.instructions !== ''"
-            class="text-sm text-surface-400">
+            class="text-caption text-fg-muted">
             {{ data.instructions }}
           </span>
           <span
             v-else
-            class="text-sm italic text-surface-500">
+            class="text-caption italic text-fg-muted">
             No instructions
           </span>
         </template>
       </Column>
       <Column
         header="Actions"
-        style="width: 110px">
+        class="w-27.5">
         <template #body="{ data }">
           <div class="flex items-center justify-end gap-1">
             <Button
               v-tooltip.top="'Edit binary'"
               icon="fas fa-edit"
-              severity="secondary"
+              severity="contrast"
               text
               size="small"
               @click="openDialog(data)" />

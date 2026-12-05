@@ -28,20 +28,20 @@ const handleCancel = () => {
     v-model:visible="visible"
     modal
     :header="title"
-    :style="{ width: '25rem' }"
+    class="w-dialog-sm"
     :pt="{
       header: { style: 'padding: 1rem' },
       content: { style: 'padding: 0 1rem' },
       footer: { style: 'padding: 1rem' },
     }">
-    <div class="text-surface-200 text-sm">
+    <div class="text-fg-default text-caption">
       {{ message }}
     </div>
     <template #footer>
       <Button
         label="Cancel"
         text
-        severity="secondary"
+        severity="contrast"
         @click="handleCancel" />
       <Button
         label="Confirm"

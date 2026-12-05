@@ -8,16 +8,16 @@ import {
 } from "@/stores/backgroundAgents";
 
 const STATUS_ICON_CLASS: Record<BackgroundAgentStatus, string> = {
-  queued: "fas fa-clock text-surface-400",
-  running: "fas fa-circle-notch fa-spin text-secondary-400",
-  done: "fas fa-check-circle text-success-500",
+  queued: "fas fa-clock text-fg-muted",
+  running: "fas fa-circle-notch fa-spin text-fg-secondary",
+  done: "fas fa-check-circle text-fg-success",
   error: "fas fa-times-circle text-error-500",
-  aborted: "fas fa-ban text-surface-500",
+  aborted: "fas fa-ban text-fg-muted",
 };
 
 const LOG_TEXT_CLASS: Record<BackgroundAgentLog["level"], string> = {
-  info: "text-surface-300",
-  success: "text-surface-300",
+  info: "text-fg-subtle",
+  success: "text-fg-subtle",
   error: "text-error-300",
 };
 

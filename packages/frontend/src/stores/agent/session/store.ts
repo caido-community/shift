@@ -150,4 +150,5 @@ export function createSessionStore() {
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-restricted-types -- the store type is the inferred return of its factory; spelling out its 30 members would duplicate the factory
 export type SessionStore = ReturnType<typeof createSessionStore>;

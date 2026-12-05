@@ -33,29 +33,16 @@ const dynamicSpread = computed(() => {
 const shimmerStyle = computed(() => ({
   "--spread": `${dynamicSpread.value}px`,
   "--duration": `${duration}s`,
-  backgroundImage: `var(--bg), linear-gradient(#acacac, #acacac)`,
+  backgroundImage: `linear-gradient(90deg, transparent calc(50% - var(--spread)), var(--color-fg-strong), transparent calc(50% + var(--spread))), linear-gradient(var(--color-fg-muted), var(--color-fg-muted))`,
+  backgroundSize: "250% 100%, auto",
+  backgroundRepeat: "no-repeat, padding-box",
 }));
 </script>
 
 <template>
   <span
-    class="relative inline-block bg-[length:250%_100%,auto] bg-clip-text text-transparent [--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),#ffffff,#0000_calc(50%+var(--spread)))] [background-repeat:no-repeat,padding-box] animate-shimmer"
+    class="relative inline-block bg-clip-text text-transparent shift-shimmer"
     :style="shimmerStyle">
     <slot />
   </span>
 </template>
-
-<style scoped>
-@keyframes shimmer {
-  from {
-    background-position: 150% center;
-  }
-  to {
-    background-position: -50% center;
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer var(--duration) linear infinite;
-}
-</style>

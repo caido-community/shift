@@ -25,7 +25,7 @@ export function setup(sdk: FrontendSDK) {
 
     creatingCollection = sdk.replay
       .createCollection(SHIFT_COLLECTION_NAME)
-      .catch((error: unknown) => console.error("Failed to create the Shift collection:", error))
+      .catch((error: unknown) => sdk.log.error("Failed to create the Shift collection:", error))
       .finally(() => {
         creatingCollection = undefined;
       });

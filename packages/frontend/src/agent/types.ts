@@ -22,7 +22,14 @@ export type WithMessage<T> = T & MessageOnly;
 
 const messageSchema = z.object({ message: z.string() });
 
-const resultSchema = <T extends z.ZodTypeAny>(valueSchema: T) =>
+type ResultSchema<T extends z.ZodTypeAny> = z.ZodDiscriminatedUnion<
+  [
+    z.ZodObject<{ kind: z.ZodLiteral<"Ok">; value: T }>,
+    z.ZodObject<{ kind: z.ZodLiteral<"Error">; error: typeof frontendErrorSchema }>,
+  ]
+>;
+
+const resultSchema = <T extends z.ZodTypeAny>(valueSchema: T): ResultSchema<T> =>
   z.discriminatedUnion("kind", [
     z.object({ kind: z.literal("Ok"), value: valueSchema }),
     z.object({ kind: z.literal("Error"), error: frontendErrorSchema }),
@@ -33,10 +40,10 @@ export type ToolResult<TValue = undefined> = Result<
   FrontendError
 >;
 
-function toolResultSchema(): ReturnType<typeof resultSchema<typeof messageSchema>>;
+function toolResultSchema(): ResultSchema<typeof messageSchema>;
 function toolResultSchema<T extends z.ZodTypeAny>(
   valueSchema: T
-): ReturnType<typeof resultSchema<z.ZodIntersection<T, typeof messageSchema>>>;
+): ResultSchema<z.ZodIntersection<T, typeof messageSchema>>;
 function toolResultSchema(valueSchema?: z.ZodTypeAny) {
   return resultSchema(valueSchema ? valueSchema.and(messageSchema) : messageSchema);
 }

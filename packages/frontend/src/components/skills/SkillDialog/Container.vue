@@ -72,7 +72,7 @@ const handleSave = () => {
     v-model:visible="visible"
     modal
     :header="isEditing ? 'Edit Skill' : 'Add Skill'"
-    :style="{ width: '55rem' }">
+    class="w-dialog-lg">
     <div class="flex flex-col gap-4">
       <SelectButton
         v-if="!isEditing"
@@ -86,7 +86,7 @@ const handleSave = () => {
       <div class="flex flex-col gap-2">
         <label
           for="skill-title"
-          class="font-medium text-surface-200">
+          class="font-medium text-fg-default">
           Title
         </label>
         <InputText
@@ -99,7 +99,7 @@ const handleSave = () => {
       <div class="flex flex-col gap-2">
         <label
           for="skill-description"
-          class="font-medium text-surface-200">
+          class="font-medium text-fg-default">
           Description
         </label>
         <InputText
@@ -107,13 +107,13 @@ const handleSave = () => {
           v-model="description"
           placeholder="Short guidance on when to use this skill (optional)"
           class="w-full" />
-        <p class="text-xs text-surface-400">
+        <p class="text-caption text-fg-muted">
           Shown in the agent prompt catalog. Helps the agent decide when to load full content.
         </p>
       </div>
 
       <div class="flex flex-col gap-2">
-        <label class="font-medium text-surface-200">Load mode</label>
+        <label class="font-medium text-fg-default">Load mode</label>
         <SelectButton
           v-model="attachMode"
           :options="ATTACH_MODE_OPTIONS"
@@ -121,7 +121,7 @@ const handleSave = () => {
           option-value="value"
           class="w-full flex"
           :pt="{ button: { class: 'flex-1 w-full' } }" />
-        <p class="text-xs text-surface-400">
+        <p class="text-caption text-fg-muted">
           {{
             attachMode === "always"
               ? "Full content is always in the prompt (higher context usage, higher cost)"
@@ -133,7 +133,7 @@ const handleSave = () => {
       <div
         v-if="!isEditing"
         class="flex flex-col gap-2">
-        <label class="font-medium text-surface-200">Scope</label>
+        <label class="font-medium text-fg-default">Scope</label>
         <SelectButton
           v-model="scope"
           :options="SCOPE_OPTIONS"
@@ -141,7 +141,7 @@ const handleSave = () => {
           option-value="value"
           class="w-full flex"
           :pt="{ button: { class: 'flex-1 w-full' } }" />
-        <p class="text-xs text-surface-400">
+        <p class="text-caption text-fg-muted">
           {{
             scope === "project"
               ? "Only available in the current project"
@@ -152,10 +152,10 @@ const handleSave = () => {
 
       <div
         v-if="type === 'static'"
-        class="flex flex-col gap-2 min-h-[32rem]">
+        class="flex flex-col gap-2 min-h-112">
         <label
           for="skill-content"
-          class="font-medium text-surface-200">
+          class="font-medium text-fg-default">
           Content
         </label>
         <Textarea
@@ -163,16 +163,16 @@ const handleSave = () => {
           v-model="content"
           placeholder="Instructions for the agent..."
           rows="20"
-          class="w-full min-h-[28rem] font-mono text-sm" />
+          class="w-full min-h-98 font-mono text-caption" />
       </div>
 
       <div
         v-else
-        class="flex flex-col gap-4 min-h-[8rem]">
+        class="flex flex-col gap-4 min-h-28">
         <div class="flex flex-col gap-2">
           <label
             for="skill-url"
-            class="font-medium text-surface-200">
+            class="font-medium text-fg-default">
             URL
           </label>
           <InputText
@@ -183,12 +183,12 @@ const handleSave = () => {
             class="w-full" />
           <p
             v-if="hasUrlError"
-            class="text-xs text-red-400">
+            class="text-caption text-fg-danger">
             Please enter a valid URL (http:// or https://)
           </p>
           <p
             v-else
-            class="text-xs text-surface-400">
+            class="text-caption text-fg-muted">
             {{
               isEditing
                 ? "Supports GitHub Gist raw URLs. Content will be re-fetched on save."
@@ -200,21 +200,21 @@ const handleSave = () => {
         <div
           v-if="isEditing"
           class="flex flex-col gap-2">
-          <label class="font-medium text-surface-200">Current Content (read-only)</label>
+          <label class="font-medium text-fg-default">Current Content (read-only)</label>
           <Textarea
             :model-value="content"
             rows="6"
             readonly
-            class="w-full font-mono text-sm opacity-60" />
+            class="w-full font-mono text-caption opacity-60" />
         </div>
       </div>
 
       <div
         v-if="isGlobalSkill"
-        class="flex flex-col gap-2 border-t border-surface-700 pt-4">
+        class="flex flex-col gap-2 border-t border-line-subtle pt-4">
         <label
           for="skill-project-content"
-          class="font-medium text-surface-200">
+          class="font-medium text-fg-default">
           Project-Specific Content
         </label>
         <Textarea
@@ -222,8 +222,8 @@ const handleSave = () => {
           v-model="projectOverride"
           rows="5"
           placeholder="Additional content to append for this project only..."
-          class="w-full font-mono text-sm" />
-        <p class="text-xs text-surface-400">
+          class="w-full font-mono text-caption" />
+        <p class="text-caption text-fg-muted">
           This content will be appended to the skill when used in the current project.
         </p>
       </div>
@@ -232,7 +232,7 @@ const handleSave = () => {
       <Button
         label="Cancel"
         text
-        severity="secondary"
+        severity="contrast"
         @click="visible = false" />
       <Button
         :label="isEditing ? 'Save' : 'Add'"

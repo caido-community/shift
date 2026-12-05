@@ -51,7 +51,7 @@ class SkillsStore extends Store<SkillsModel, SkillsMessage> {
     }
 
     this.legacyCollectionAutoRunEntries = migration.entries;
-    return model as SkillsModel;
+    return model;
   }
 
   override async load(): Promise<void> {

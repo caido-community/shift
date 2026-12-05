@@ -21,7 +21,7 @@ function processToolResult(
   switch (output.kind) {
     case "Error":
       if (output.error.detail !== undefined) {
-        console.error(`${toolName} detail:`, output.error.detail);
+        sdk.log.error(`${toolName} detail:`, output.error.detail);
       }
       return `${toolName}: ${output.error.message}`;
     case "Ok": {

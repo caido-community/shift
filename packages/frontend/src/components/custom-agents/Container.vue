@@ -38,8 +38,8 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
       <template #content>
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-bold">Agents</h2>
-            <p class="text-sm text-surface-400">
+            <h2 class="text-body font-bold">Agents</h2>
+            <p class="text-caption text-fg-muted">
               Create custom agents with bundled skills, workflows, binaries, and instructions.
             </p>
           </div>
@@ -62,16 +62,16 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
         <div
           v-if="isLoading"
           class="flex items-center justify-center h-full">
-          <i class="fas fa-spinner fa-spin text-2xl text-surface-400"></i>
+          <i class="fas fa-spinner fa-spin text-title text-fg-muted"></i>
         </div>
 
         <div
           v-else-if="definitions.length === 0"
           class="flex flex-col items-center justify-center h-full text-center gap-4">
-          <i class="fas fa-robot text-4xl text-surface-300"></i>
+          <i class="fas fa-robot icon-message text-fg-subtle"></i>
           <div class="flex flex-col gap-1">
-            <h3 class="text-base font-semibold text-surface-200">No Agents</h3>
-            <p class="text-sm text-surface-400">
+            <h3 class="text-body font-bold text-fg-default">No Agents</h3>
+            <p class="text-caption text-fg-muted">
               Create your first agent to bundle skills and workflows together.
             </p>
           </div>
@@ -84,7 +84,7 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
           scrollable
           scroll-height="flex"
           striped-rows
-          class="h-full w-full"
+          class="h-full w-full [&_th]:border-t-0!"
           :pt:wrapper="{ class: 'h-full w-full' }"
           :pt:table="{ class: 'w-full align-top' }"
           :pt:tbody="{ class: 'align-top' }">
@@ -96,7 +96,7 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
                 <span class="font-medium">{{ data.name }}</span>
                 <span
                   v-if="data.description"
-                  class="text-xs text-surface-400">
+                  class="text-caption text-fg-muted">
                   {{ data.description }}
                 </span>
               </div>
@@ -104,25 +104,25 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
           </Column>
           <Column
             header="Skills"
-            style="width: 80px">
+            class="w-20">
             <template #body="{ data }">
-              <span class="text-sm text-surface-400">{{ data.skillIds.length }}</span>
+              <span class="text-caption text-fg-muted">{{ data.skillIds.length }}</span>
             </template>
           </Column>
           <Column
             header="Workflows"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
-              <span class="text-sm text-surface-400">
+              <span class="text-caption text-fg-muted">
                 {{ data.allowedWorkflowIds === undefined ? "All" : data.allowedWorkflowIds.length }}
               </span>
             </template>
           </Column>
           <Column
             header="Binaries"
-            style="width: 90px">
+            class="w-22.5">
             <template #body="{ data }">
-              <span class="text-sm text-surface-400">
+              <span class="text-caption text-fg-muted">
                 {{ data.allowedBinaries?.length ?? 0 }}
               </span>
             </template>
@@ -130,7 +130,7 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
           <Column
             field="scope"
             header="Availability"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
               <Tag
                 :value="data.scope === 'global' ? 'Global' : 'Project'"
@@ -139,13 +139,13 @@ const getAvailabilitySeverity = (scope: "global" | "project") => {
           </Column>
           <Column
             header="Actions"
-            style="width: 100px">
+            class="w-25">
             <template #body="{ data }">
               <div class="flex items-center justify-end gap-1">
                 <Button
                   v-tooltip.top="'Edit agent'"
                   icon="fas fa-edit"
-                  severity="secondary"
+                  severity="contrast"
                   size="small"
                   text
                   @click="openForm(data)" />
